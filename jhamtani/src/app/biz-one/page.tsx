@@ -8,6 +8,7 @@ import Gallery from "@/components/biz-one/gallery/gallery";
 import Walkthrough from "@/components/biz-one/walkthrough/wallkthrough";
 import MapSection from "@/components/biz-one/map/map";
 import Contact from "@/components/biz-one/contact/contact";
+import Disclaimer from "@/components/biz-one/disclaimer/disclaimer";
 import Footer from "@/components/footer/Footer";
 import HomeVideoModal from "@/components/home/HomeVideoModal";
 
@@ -36,6 +37,7 @@ export default function BizOnePage() {
         {/* <Walkthrough /> */}
         <MapSection />
         <Contact />
+        <Disclaimer />
       </main>
       <Footer />
     </>
