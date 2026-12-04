@@ -75,7 +75,7 @@ export default function EnquiryForm({ selectedConfig = "" }: EnquiryFormProps) {
       name: formData.name.trim(),
       config: formData.config,
     });
-    router.push(`/thank-you?${params.toString()}`);
+    router.push(`/landingpage/ace-abundance/thank-you?${params.toString()}`);
   };
 
   return (

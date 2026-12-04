@@ -172,9 +172,10 @@
   animation: fadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Hide Kenyt chatbot on ACE Abundance landing page */
+/* Hide Kenyt chatbot and main site floating widgets on ACE Abundance landing page */
 body:has(.ace-abundance-lp) [id*="kenyt"],
 body:has(.ace-abundance-lp) [class*="kenyt"],
-body:has(.ace-abundance-lp) iframe[src*="kenyt"] {
+body:has(.ace-abundance-lp) iframe[src*="kenyt"],
+body:has(.ace-abundance-lp) .jhamtani-floating-widgets {
   display: none !important;
 }

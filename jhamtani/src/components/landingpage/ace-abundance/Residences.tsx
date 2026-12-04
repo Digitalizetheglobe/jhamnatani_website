@@ -347,7 +347,7 @@ export default function Residences({ onSelectConfig }: ResidencesProps) {
       name: formData.name.trim(),
       config: formData.config,
     });
-    router.push(`/thank-you?${params.toString()}`);
+    router.push(`/landingpage/ace-abundance/thank-you?${params.toString()}`);
   };
 
   return (

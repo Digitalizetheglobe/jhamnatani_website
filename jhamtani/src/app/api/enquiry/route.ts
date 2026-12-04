@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 
 const MDOC_API_URL =
   "https://jhamtani.maksoftbox.com//MDocBoxAPI/MdocAddEnquiryORTeleCalling/";
@@ -56,27 +56,27 @@ export async function POST(req: NextRequest) {
       Consent: "Yes (Authorized DND/NDNC override)",
     };
 
-    const [crmResult, emailResult] = await Promise.allSettled([
-      fetch(MDOC_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: crmParams.toString(),
-      }).then(async (r) => ({ status: r.status, text: await r.text() })),
-      fetch(FORMSUBMIT_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(emailPayload),
-      }).then(async (r) => ({ status: r.status, text: await r.text() })),
-    ]);
-
-    return NextResponse.json({
-      ok: true,
-      crm: crmResult.status === "fulfilled" ? crmResult.value : { error: "CRM request failed" },
-      email: emailResult.status === "fulfilled" ? emailResult.value : { error: "Email request failed" },
+    after(async () => {
+      await Promise.allSettled([
+        fetch(MDOC_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: crmParams.toString(),
+          signal: AbortSignal.timeout(8000),
+        }),
+        fetch(FORMSUBMIT_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(emailPayload),
+          signal: AbortSignal.timeout(8000),
+        }),
+      ]);
     });
+
+    return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Enquiry API error:", err);
     return NextResponse.json(
