@@ -1,5 +1,6 @@
 import Header from "@/components/header/Header";
-import Hero from "@/components/hum-aapke-saath/hero/hero";
+import Hero from "@/components/hamesha-aapke-saath/hero/hero";
+import About from "@/components/permission/about/about";
 import Footer from "@/components/footer/Footer";
 
 export const metadata = {
@@ -13,6 +14,7 @@ export default function HumAapkeSaathPage() {
       <Header />
       <main>
         <Hero />
+        <About />
       </main>
       <Footer />
     </>

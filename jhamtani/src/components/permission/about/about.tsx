@@ -86,7 +86,7 @@ export default function About() {
               Post-possession service for all our properties
             </p>
             <Link
-              href="/hum-aapke-saath"
+              href="/hamesha-aapke-saath"
               className="group px-6 sm:px-7 py-2.5 rounded-full border border-[#A0725B] text-[#fff] text-[11px] sm:text-xs uppercase tracking-widest hover:bg-[#A0725B] hover:text-white transition-all duration-300 cursor-pointer inline-block"
             >
               <WaveText text="EXPLORE MORE" />

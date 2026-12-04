@@ -1,5 +1,6 @@
 import Header from "@/components/header/Header";
 import ShaktiEdge from "@/components/shakti-edge/shakti-edge";
+import About from "@/components/permission/about/about";  
 import Footer from "@/components/footer/Footer";
 
 export const metadata = {
@@ -14,6 +15,7 @@ export default function ShaktiEdgePage() {
       <Header />
       <main>
         <ShaktiEdge />
+        <About />
       </main>
       <Footer />
     </>

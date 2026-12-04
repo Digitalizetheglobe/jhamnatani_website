@@ -168,7 +168,7 @@ const TRUNK = [
   "Q 410,980 440,980", "L 740,980",
   "Q 770,980 770,950", "L 770,140",
   "Q 770,110 800,110", "L 1040,110",
-  "Q 1070,110 1070,140", "L 1070,950",
+  "Q 1070,110 1070,140", "L 1070,1080",
 ].join(" ");
 
 /* ═══════════════════════════════════════════════════════════
@@ -321,7 +321,7 @@ export default function AboutTimeline() {
 
   /* ── Render ─────────────────────────────────────────── */
   return (
-    <section ref={sectionRef} className="w-full bg-[#EDE5D8] relative overflow-hidden select-none pt-16 sm:pt-20 lg:pt-24 pb-10 sm:pb-12 lg:pb-1">
+    <section ref={sectionRef} className="w-full bg-[#EDE5D8] relative overflow-hidden select-none pt-16 sm:pt-20 lg:pt-24 pb-10 sm:pb-12 lg:pb-0">
 
       {/* ════ Section Header ═════════════════════════════ */}
       <div className="tl-header text-center mb-8 px-4 opacity-0">

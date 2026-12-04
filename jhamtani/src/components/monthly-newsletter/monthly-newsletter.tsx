@@ -48,11 +48,20 @@ export interface NewsletterEdition {
 
 export const newslettersData: NewsletterEdition[] = [
   {
+    id: "october-2026",
+    title: "Monthly Buzz October 2026",
+    month: "October",
+    year: 2026,
+    badge: "Latest Edition",
+    tagline: "Festive Milestones, Project Updates & Community Highlights",
+    pdfUrl: "/assets/newsletter/2026/Newsletter_October 2026.pdf",
+    date: "October 2026",
+  },
+  {
     id: "september-2026",
     title: "Monthly Buzz September 2026",
     month: "September",
     year: 2026,
-    badge: "Latest Edition",
     coverImage: "/assets/newsletter/covers/september-2026.webp",
     tagline: "Ganpati at Jhamtani, Pune GRI Meet Insights, Legacy Milestone & Project Progress",
     pdfUrl: "/assets/newsletter/2026/Newsletter_September 2026.pdf",

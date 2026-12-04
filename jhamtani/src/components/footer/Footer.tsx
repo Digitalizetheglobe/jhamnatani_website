@@ -33,7 +33,7 @@ export default function Footer() {
 
   const currentProjectsColumn2 = [
     { label: "ACE ASTER - RAVET", href: "/ace-aster" },
-    { label: "JHAMTANI Bizone - PIMPLE SAUDAGAR", href: "/biz-one" },
+    { label: "JHAMTANI BIZONE - PIMPLE SAUDAGAR", href: "/biz-one" },
     { label: "JHAMTANI BIZCORE - KOREGAON PARK NX", href: "/jhamtani-bizcore" },
     { label: "JHAMTANI ELEVATE - MUNDHWA", href: "/jhamtani-elevate" },
     { label: "JHAMTANI SPACEBIZ - BANER", href: "/jhamtani-spacebiz" },
@@ -256,7 +256,7 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="https://www.facebook.com/jhamtani"
+              href="https://www.facebook.com/jhamtaniofficial"
               target="_blank"
               rel="noopener noreferrer"
               className="w-10 h-10 rounded-md border border-white/20 hover:border-[#C5A880] hover:bg-[#C5A880]/10 text-white hover:text-[#C5A880] flex items-center justify-center transition-all duration-300"
@@ -267,7 +267,7 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="https://www.youtube.com/@jhamtani809"
+              href="https://www.youtube.com/@JhamtaniOfficial2010"
               target="_blank"
               rel="noopener noreferrer"
               className="w-10 h-10 rounded-md border border-white/20 hover:border-[#C5A880] hover:bg-[#C5A880]/10 text-white hover:text-[#C5A880] flex items-center justify-center transition-all duration-300"

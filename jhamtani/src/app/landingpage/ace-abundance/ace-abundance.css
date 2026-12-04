@@ -1,0 +1,173 @@
+.ace-abundance-lp {
+  --bg: #fbf8f2;
+  --bg2: #f3ede1;
+  --ink: #26231f;
+  --mute: #6f685c;
+  --gold: #a8884f;
+  --line: #e2d9c8;
+  --slot: #e6dfd0;
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-manrope: 'Manrope', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-manrope);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ace-abundance-lp h1,
+.ace-abundance-lp h2,
+.ace-abundance-lp h3,
+.ace-abundance-lp h4 {
+  font-family: var(--font-cormorant);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.ace-abundance-lp .font-serif {
+  font-family: var(--font-cormorant);
+}
+
+.ace-abundance-lp .font-sans {
+  font-family: var(--font-manrope);
+}
+
+/* Custom luxury button styles */
+.btn-luxury {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 30px;
+  border: 1px solid var(--ink);
+  font-family: var(--font-manrope);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-luxury:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn-luxury-fill {
+  background: var(--ink);
+  color: #fbf8f2;
+  border: 1px solid var(--ink);
+}
+
+.btn-luxury-fill:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+}
+
+.btn-luxury-lt {
+  border-color: #fff;
+  color: #fff;
+}
+
+.btn-luxury-lt:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.btn-luxury-wh {
+  background: #fff;
+  border: 1px solid #fff;
+  color: var(--ink);
+}
+
+.btn-luxury-wh:hover {
+  background: transparent;
+  color: #fff;
+}
+
+/* Eyebrow badge */
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+/* Continuous Infinite Scrolling Marquee starting flush from the left edge */
+@keyframes marqueeLeftToRight {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-behind {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeftToRight 38s linear infinite;
+  will-change: transform;
+}
+
+/* Minimalist Scroll Indicator Animated Bead */
+@keyframes scrollBead {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-bead {
+  animation: scrollBead 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Highlights Section Smooth Transitions */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in,
+.animate-fadeIn {
+  animation: fadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

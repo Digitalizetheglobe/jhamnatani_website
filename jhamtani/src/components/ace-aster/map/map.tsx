@@ -130,20 +130,11 @@ export default function MapSection() {
           boxZoom: false,
         });
 
-        // Add Clean Dark Canvas Base & Reference (No API Key watermark)
-        L.tileLayer(
-          "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
-          {
-            maxZoom: 16,
-          }
-        ).addTo(map);
-
-        L.tileLayer(
-          "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
-          {
-            maxZoom: 16,
-          }
-        ).addTo(map);
+        // Google Maps Road Tile Layer
+        L.tileLayer("https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
+          subdomains: ["0", "1", "2", "3"],
+          maxZoom: 20,
+        }).addTo(map);
 
         // Zoom control in top-left
         L.control.zoom({ position: "topleft" }).addTo(map);
@@ -244,18 +235,18 @@ export default function MapSection() {
 
             // Casing layer for contrast against the dark basemap
             const routeCasing = L.polyline(roadPoints, {
-              color: "#0B0E12",
-              weight: 6,
-              opacity: 0.8,
+              color: "#191F26",
+              weight: 7,
+              opacity: 0.85,
               lineCap: "round",
               lineJoin: "round",
             });
 
             // Main Google-directions style road navigation line
             const routeLine = L.polyline(roadPoints, {
-              color: "#C5A880",
-              weight: 3.5,
-              opacity: 0.95,
+              color: "#A0725B",
+              weight: 4,
+              opacity: 1,
               lineCap: "round",
               lineJoin: "round",
             });
@@ -265,7 +256,7 @@ export default function MapSection() {
 
             // Fit bounds to display the whole road route
             map.flyToBounds(routeGroup.getBounds(), {
-              padding: [80, 80],
+              padding: [70, 70],
               duration: 1.2,
               maxZoom: 15,
             });
@@ -288,7 +279,7 @@ export default function MapSection() {
         // Fit bounds to show both pins comfortably
         const bounds = L.latLngBounds([PROJECT_COORDS, [selectedItem.lat, selectedItem.lng]]);
         map.flyToBounds(bounds, {
-          padding: [80, 80],
+          padding: [70, 70],
           duration: 1.2,
           maxZoom: 15,
         });
@@ -315,7 +306,7 @@ export default function MapSection() {
   };
 
   return (
-    <section className="relative w-full bg-[#191F26] pt-20 select-none overflow-hidden">
+    <section className="relative w-full bg-[#191F26] pt-14 md:pt-16 select-none overflow-hidden">
       {/* Header Block */}
       <div className="max-w-6xl mx-auto mb-20 px-6 sm:px-12 lg:px-16">
         <div className="max-w-3xl text-left">
@@ -344,12 +335,12 @@ export default function MapSection() {
       {/* Main Layout Area */}
       <div className="relative w-full flex flex-col md:block">
         {/* Clean Interactive Leaflet Map */}
-        <div className="relative w-full h-[360px] sm:h-[450px] md:h-[600px] lg:h-[700px] bg-[#14191F] overflow-hidden">
+        <div className="relative w-full h-[320px] sm:h-[400px] md:h-[480px] lg:h-[540px] bg-[#14191F] overflow-hidden">
           <div ref={mapContainerRef} className="w-full h-full z-0" />
 
           {/* Vignette Gradients */}
-          <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#191F26] to-transparent pointer-events-none z-10" />
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#191F26]/60 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-[#191F26] to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#191F26]/60 to-transparent pointer-events-none z-10" />
 
           {/* Dynamic Distance Overlay Card */}
           <AnimatePresence>
@@ -472,7 +463,7 @@ export default function MapSection() {
               } else {
                 const dest = selectedItem.query;
                 window.open(
-                  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dest)}`,
+                  `https://www.google.com/maps/dir/?api=1&origin=${PROJECT_COORDS[0]},${PROJECT_COORDS[1]}&destination=${encodeURIComponent(dest)}`,
                   "_blank"
                 );
               }
