@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, SquarePen, X, Send, CheckCircle2, Loader2 } from "lucide-react";
 import { submitQuickEnquiryForm } from "@/services/api";
@@ -34,6 +35,7 @@ interface FormErrors {
 }
 
 export default function FloatingWidgets() {
+  const pathname = usePathname();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -174,6 +176,10 @@ export default function FloatingWidgets() {
       projectsSection.scrollIntoView({ behavior: "smooth" });
     }
   };
+
+  if (pathname?.startsWith("/landingpage")) {
+    return null;
+  }
 
   return (
     <>

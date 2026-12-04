@@ -11,7 +11,6 @@ import Walkthrough from "@/components/landingpage/ace-abundance/Walkthrough";
 import Location from "@/components/landingpage/ace-abundance/Location";
 import EnquiryForm from "@/components/landingpage/ace-abundance/EnquiryForm";
 import Footer from "@/components/landingpage/ace-abundance/Footer";
-import WhatsAppButton from "@/components/landingpage/ace-abundance/WhatsAppButton";
 import VideoModal from "@/components/landingpage/ace-abundance/VideoModal";
 import LightboxModal from "@/components/landingpage/ace-abundance/LightboxModal";
 
@@ -51,9 +50,6 @@ export default function AceAbundanceLandingPage() {
 
       {/* Footer */}
       <Footer />
-
-      {/* Fixed WhatsApp CTA */}
-      <WhatsAppButton />
 
       {/* Lightbox Modal */}
       <LightboxModal
