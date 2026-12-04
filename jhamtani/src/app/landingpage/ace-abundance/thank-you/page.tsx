@@ -1,14 +1,23 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { IMAGES } from "@/components/landingpage/ace-abundance/data/content";
 
 function ThankYouContent() {
-  const searchParams = useSearchParams();
-  const name = searchParams.get("name")?.trim();
-  const config = searchParams.get("config")?.trim();
+  const [enquiry, setEnquiry] = useState<{ name?: string; config?: string }>({});
+
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem("aceAbundanceEnquiry");
+      if (saved) {
+        setEnquiry(JSON.parse(saved));
+      }
+    } catch {}
+  }, []);
+
+  const name = enquiry.name?.trim();
+  const config = enquiry.config?.trim();
 
   return (
     <div className="bg-white border border-[#e2d9c8] rounded-md p-8 sm:p-14 text-center shadow-sm">

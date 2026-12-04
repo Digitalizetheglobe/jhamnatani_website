@@ -130,11 +130,13 @@ export default function WhatsAppButton() {
     setModalOpen(false);
     document.body.style.overflow = "";
 
-    const params = new URLSearchParams({
-      name: formData.name.trim(),
-      config: formData.config,
-    });
-    router.push(`/landingpage/ace-abundance/thank-you?${params.toString()}`);
+    try {
+      sessionStorage.setItem(
+        "aceAbundanceEnquiry",
+        JSON.stringify({ name: formData.name.trim(), config: formData.config })
+      );
+    } catch {}
+    router.push("/landingpage/ace-abundance/thank-you");
   };
 
   return (
