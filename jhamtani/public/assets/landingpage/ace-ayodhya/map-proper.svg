@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 850" width="100%" height="100%">
+  <defs>
+    <!-- Pyzhevsky aesthetic background -->
+    <linearGradient id="estateCanvas" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2ede4" />
+      <stop offset="50%" stop-color="#ede8de" />
+      <stop offset="100%" stop-color="#eae4d9" />
+    </linearGradient>
+
+    <!-- Subtle architectural park hatching -->
+    <pattern id="parkHatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="16" stroke="#ded8cd" stroke-width="1.2" opacity="0.8" />
+    </pattern>
+
+    <!-- Fine urban texture -->
+    <pattern id="urbanDots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.75" fill="#d9d3c7" opacity="0.6" />
+    </pattern>
+  </defs>
+
+  <!-- 1. BASE RECTANGLE -->
+  <rect width="1600" height="850" fill="url(#estateCanvas)" />
+
+  <!-- 2. SOFT ARCHITECTURAL PARKS & LANDSCAPE GREEN ZONES -->
+  <!-- Landscape Park (North) -->
+  <path d="M 820 120 C 890 80, 1020 90, 1080 140 C 1120 180, 1060 220, 960 215 C 880 210, 810 160, 820 120 Z" 
+        fill="#e6e1d6" stroke="#d5cebf" stroke-width="1" />
+  <path d="M 820 120 C 890 80, 1020 90, 1080 140 C 1120 180, 1060 220, 960 215 C 880 210, 810 160, 820 120 Z" 
+        fill="url(#parkHatch)" opacity="0.6" />
+
+  <!-- Central Park / Riverfront Greens (South) -->
+  <path d="M 420 720 C 520 680, 680 700, 780 750 C 820 770, 760 840, 620 830 C 480 820, 390 760, 420 720 Z" 
+        fill="#e6e1d6" stroke="#d5cebf" stroke-width="1" />
+  <path d="M 420 720 C 520 680, 680 700, 780 750 C 820 770, 760 840, 620 830 C 480 820, 390 760, 420 720 Z" 
+        fill="url(#parkHatch)" opacity="0.6" />
+
+  <!-- Hinjawadi Green Buffer (West) -->
+  <path d="M 60 540 C 120 500, 240 520, 280 600 C 310 660, 240 740, 140 730 C 70 720, 40 620, 60 540 Z" 
+        fill="#e6e1d6" stroke="#d5cebf" stroke-width="1" />
+  <path d="M 60 540 C 120 500, 240 520, 280 600 C 310 660, 240 740, 140 730 C 70 720, 40 620, 60 540 Z" 
+        fill="url(#parkHatch)" opacity="0.6" />
+
+  <!-- Balewadi Hill Reserve (East) -->
+  <path d="M 1240 620 C 1320 590, 1460 630, 1520 710 C 1540 760, 1440 820, 1340 810 C 1260 800, 1210 680, 1240 620 Z" 
+        fill="#e6e1d6" stroke="#d5cebf" stroke-width="1" />
+  <path d="M 1240 620 C 1320 590, 1460 630, 1520 710 C 1540 760, 1440 820, 1340 810 C 1260 800, 1210 680, 1240 620 Z" 
+        fill="url(#parkHatch)" opacity="0.6" />
+
+  <!-- 3. MINOR STREET GRID (Delicate Architectural Network) -->
+  <g stroke="#dfd9cd" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- North Sector (Chinchwad / Ravet) -->
+    <path d="M 400 80 L 780 120 M 420 160 L 820 180 M 460 240 L 760 250" />
+    <path d="M 520 60 L 510 260 M 620 70 L 610 260 M 720 90 L 710 260" />
+    <path d="M 1040 60 L 1560 80 M 1060 140 L 1580 160 M 1100 220 L 1540 240" />
+    <path d="M 1120 40 L 1110 260 M 1260 50 L 1250 260 M 1400 60 L 1390 260" />
+
+    <!-- Center & Thergaon Streets -->
+    <path d="M 480 340 L 880 360 M 510 420 L 920 430 M 540 500 L 960 510 M 560 580 L 940 590" />
+    <path d="M 540 310 L 530 620 M 640 320 L 630 630 M 740 340 L 730 640 M 840 340 L 830 640" />
+
+    <!-- Wakad & Hinjawadi Streets -->
+    <path d="M 80 440 L 440 460 M 90 520 L 420 530 M 110 620 L 460 630" />
+    <path d="M 180 420 L 170 720 M 280 430 L 270 730 M 360 440 L 350 720" />
+    <path d="M 760 540 L 1260 560 M 780 620 L 1290 640 M 820 700 L 1240 710" />
+    <path d="M 860 510 L 850 780 M 960 520 L 950 780 M 1060 530 L 1050 790 M 1160 540 L 1150 780" />
+  </g>
+
+  <!-- 4. ICONIC CURVED RIVER (Sweeping Elegant Minimal Ribbon matching Pyzhevsky) -->
+  <!-- River Bed Base -->
+  <path d="M -40 200 C 180 230, 340 220, 500 320 C 660 420, 720 540, 680 670 C 640 780, 520 860, 480 920" 
+        fill="none" stroke="#ded8cc" stroke-width="64" stroke-linecap="round" />
+  <!-- Sweeping North River Bend (Main Pavana Curve) -->
+  <path d="M 440 820 C 580 750, 660 610, 660 480 C 660 350, 790 240, 1010 230 C 1220 220, 1340 330, 1420 460 C 1480 560, 1530 700, 1640 780" 
+        fill="none" stroke="#dcd6c9" stroke-width="58" stroke-linecap="round" />
+  <!-- River Outer Thin Contour Boundaries -->
+  <path d="M 440 820 C 580 750, 660 610, 660 480 C 660 350, 790 240, 1010 230 C 1220 220, 1340 330, 1420 460 C 1480 560, 1530 700, 1640 780" 
+        fill="none" stroke="#cbc4b5" stroke-width="1.8" />
+  <path d="M 440 820 C 580 750, 660 610, 660 480 C 660 350, 790 240, 1010 230 C 1220 220, 1340 330, 1420 460 C 1480 560, 1530 700, 1640 780" 
+        fill="none" stroke="#f2ede4" stroke-width="48" stroke-linecap="round" opacity="0.35" />
+
+  <!-- 5. SECONDARY HIGHWAY & ARTERIAL ROADS (Minimalist double lines) -->
+  <!-- Arterial 1: Ring Road / Expressway Curve -->
+  <path d="M 80 40 C 220 220, 380 460, 640 640 C 820 760, 1020 810, 1280 840" 
+        stroke="#dcd6c9" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 80 40 C 220 220, 380 460, 640 640 C 820 760, 1020 810, 1280 840" 
+        stroke="#ede8de" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 80 40 C 220 220, 380 460, 640 640 C 820 760, 1020 810, 1280 840" 
+        stroke="#cfc8bb" stroke-width="1" fill="none" />
+
+  <!-- Arterial 2: Aundh-Ravet BRTS Road (Direct Corridor to Ace Ayodhya) -->
+  <path d="M 180 820 L 520 540 L 736 384 L 1180 180 L 1520 40" 
+        stroke="#dcd6c9" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 180 820 L 520 540 L 736 384 L 1180 180 L 1520 40" 
+        stroke="#ede8de" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 180 820 L 520 540 L 736 384 L 1180 180 L 1520 40" 
+        stroke="#cfc8bb" stroke-width="1.2" stroke-dasharray="6 4" fill="none" />
+
+  <!-- Arterial 3: Wakad - Bhosari Flyover link -->
+  <path d="M 340 760 L 640 510 L 980 320 L 1380 160" 
+        stroke="#dcd6c9" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 340 760 L 640 510 L 980 320 L 1380 160" 
+        stroke="#ede8de" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Arterial 4: Wakad-Hinjawadi Link Road -->
+  <path d="M 120 620 L 380 620 L 680 460 L 1020 440 L 1440 480" 
+        stroke="#dcd6c9" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 120 620 L 380 620 L 680 460 L 1020 440 L 1440 480" 
+        stroke="#ede8de" stroke-width="7.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Bridge Crossing Elements -->
+  <line x1="480" y1="505" x2="510" y2="535" stroke="#9e9587" stroke-width="5" stroke-linecap="square" />
+  <line x1="880" y1="230" x2="905" y2="265" stroke="#9e9587" stroke-width="5" stroke-linecap="square" />
+  <line x1="1240" y1="310" x2="1265" y2="345" stroke="#9e9587" stroke-width="5" stroke-linecap="square" />
+
+  <!-- 6. METRO LINE & STATIONS ((M) CIRCLES AS IN PYZHEVSKY) -->
+  <path d="M 160 700 L 340 600 L 530 490 L 740 460 L 980 445 L 1260 480 L 1560 550" 
+        stroke="#9e9587" stroke-width="1.8" stroke-dasharray="8 6" fill="none" opacity="0.6" />
+
+  <!-- Subtle (M) Metro Badges -->
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="#787165" text-anchor="middle">
+    <g transform="translate(340, 600)">
+      <circle cx="0" cy="0" r="7" fill="#ede8de" stroke="#9e9587" stroke-width="1" />
+      <text x="0" y="2.5">M</text>
+    </g>
+    <g transform="translate(530, 490)">
+      <circle cx="0" cy="0" r="7" fill="#ede8de" stroke="#9e9587" stroke-width="1" />
+      <text x="0" y="2.5">M</text>
+    </g>
+    <g transform="translate(740, 460)">
+      <circle cx="0" cy="0" r="7" fill="#ede8de" stroke="#9e9587" stroke-width="1" />
+      <text x="0" y="2.5">M</text>
+    </g>
+    <g transform="translate(980, 445)">
+      <circle cx="0" cy="0" r="7" fill="#ede8de" stroke="#9e9587" stroke-width="1" />
+      <text x="0" y="2.5">M</text>
+    </g>
+    <g transform="translate(1260, 480)">
+      <circle cx="0" cy="0" r="7" fill="#ede8de" stroke="#9e9587" stroke-width="1" />
+      <text x="0" y="2.5">M</text>
+    </g>
+  </g>
+
+  <!-- 7. ARCHITECTURAL SILHOUETTE ICONS (Black Mini Icons matching Pyzhevsky) -->
+  <!-- Classical Mall / Complex Icon near Phoenix Mall (x: 58%, y: 46% -> 928, 391) -->
+  <g transform="translate(928, 385) scale(0.7)" fill="#1c1714">
+    <rect x="-18" y="-14" width="36" height="14" />
+    <polygon points="-18,-14 0,-24 18,-14" />
+    <rect x="-14" y="-8" width="5" height="8" fill="#ede8de" />
+    <rect x="-4" y="-8" width="8" height="8" fill="#ede8de" />
+    <rect x="9" y="-8" width="5" height="8" fill="#ede8de" />
+    <rect x="-2" y="-18" width="4" height="4" fill="#ede8de" />
+  </g>
+
+  <!-- Education / University Silhouette near Podar (x: 43%, y: 30% -> 688, 255) -->
+  <g transform="translate(688, 240) scale(0.65)" fill="#1c1714">
+    <polygon points="0,-22 18,-12 0,-2 -18,-12" />
+    <rect x="-12" y="-9" width="24" height="12" />
+    <line x1="14" y1="-10" x2="14" y2="2" stroke="#1c1714" stroke-width="2" />
+    <circle cx="14" cy="4" r="2" />
+    <rect x="-8" y="-5" width="4" height="8" fill="#ede8de" />
+    <rect x="4" y="-5" width="4" height="8" fill="#ede8de" />
+  </g>
+
+  <!-- High-Tech Towers Silhouette near Hinjawadi IT (x: 18%, y: 70% -> 288, 595) -->
+  <g transform="translate(288, 590) scale(0.65)" fill="#1c1714">
+    <rect x="-18" y="-28" width="12" height="28" />
+    <polygon points="-18,-28 -12,-36 -6,-28" />
+    <rect x="-4" y="-36" width="16" height="36" />
+    <polygon points="-4,-36 4,-44 12,-36" />
+    <rect x="14" y="-22" width="10" height="22" />
+    <!-- Window slits -->
+    <rect x="-15" y="-24" width="6" height="3" fill="#ede8de" />
+    <rect x="-15" y="-18" width="6" height="3" fill="#ede8de" />
+    <rect x="-1" y="-32" width="10" height="3" fill="#ede8de" />
+    <rect x="-1" y="-24" width="10" height="3" fill="#ede8de" />
+    <rect x="-1" y="-16" width="10" height="3" fill="#ede8de" />
+  </g>
+
+  <!-- Hospital Silhouette near Spandan (x: 36%, y: 50% -> 576, 425) -->
+  <g transform="translate(576, 415) scale(0.65)" fill="#1c1714">
+    <rect x="-16" y="-20" width="32" height="20" />
+    <rect x="-3" y="-16" width="6" height="12" fill="#ede8de" />
+    <rect x="-6" y="-13" width="12" height="6" fill="#ede8de" />
+  </g>
+
+  <!-- High Street / Lifestyle Silhouette near Balewadi (x: 74%, y: 62% -> 1184, 527) -->
+  <g transform="translate(1184, 520) scale(0.65)" fill="#1c1714">
+    <rect x="-14" y="-18" width="12" height="18" />
+    <rect x="2" y="-26" width="14" height="26" />
+    <circle cx="9" cy="-18" r="3" fill="#ede8de" />
+  </g>
+
+  <!-- 8. MINIMALIST TYPOGRAPHY LABELS (Pyzhevsky uppercase, letter-spaced) -->
+  <g font-family="system-ui, -apple-system, 'Playfair Display', serif" font-size="10" letter-spacing="3" fill="#8f8779" font-weight="600">
+    <!-- River text along smooth curve -->
+    <text x="860" y="278" transform="rotate(-3 860 278)">PAVANA RIVER</text>
+    <text x="1410" y="440" transform="rotate(35 1410 440)">RIVER</text>
+
+    <!-- Landscape Park label -->
+    <text x="950" y="150" text-anchor="middle" font-size="11" letter-spacing="4" fill="#756d60">LANDSCAPE PARK</text>
+    <text x="590" y="780" text-anchor="middle" font-size="11" letter-spacing="4" fill="#756d60">CENTRAL PARK</text>
+
+    <!-- Ring Road / Highway text -->
+    <text x="1080" y="785" transform="rotate(10 1080 785)" font-size="9" letter-spacing="3.5">RING ROAD</text>
+    <text x="240" y="280" transform="rotate(52 240 280)" font-size="9" letter-spacing="3.5">EXPRESSWAY</text>
+    <text x="736" y="375" text-anchor="middle" font-size="10" letter-spacing="3" fill="#5c5447">DANGE CHOWK</text>
+  </g>
+</svg>

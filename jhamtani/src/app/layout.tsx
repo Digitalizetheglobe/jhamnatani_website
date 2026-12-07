@@ -95,6 +95,18 @@ export default function RootLayout({
       className={`${forum.variable} ${plusJakartaSans.variable} ${inriaSerif.variable} h-full antialiased`}
     >
       <head>
+        {/* Google tag (AW-18230516715) */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=AW-18230516715"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
         {/* Meta Pixel Code */}
         <script
           dangerouslySetInnerHTML={{
@@ -132,10 +144,6 @@ fbq('track', 'PageView');`,
         {/* Google Analytics & Google Ads Tags */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-93HTFX0TJ0"
-          strategy="afterInteractive"
-        />
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=AW-18230516715"
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">

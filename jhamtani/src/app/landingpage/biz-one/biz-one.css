@@ -1,0 +1,82 @@
+.biz-one-lp {
+  --surface-ivory: #fff;
+  --surface-paper: #ffffff;
+  --surface-sand: #F2EFE9;
+  --surface-emerald: #191F26;
+  --surface-emerald-deep: #111622;
+  --accent-brass: #A0725B;
+  --accent-brass-light: #C5A880;
+  --ink-primary: #191F26;
+  --ink-secondary: #4E555E;
+  background-color: var(--surface-ivory);
+  color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+.biz-one-lp .font-sans {
+  font-family: var(--font-manrope), sans-serif;
+}
+
+.biz-one-lp .font-serif {
+  font-family: var(--font-cormorant), serif;
+}
+
+.biz-one-lp .font-mono {
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+/* Architectural subtle blueprint dot grid */
+.arch-grid {
+  background-image: radial-gradient(rgba(25, 31, 38, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.arch-grid-dark {
+  background-image: linear-gradient(to right, rgba(197, 168, 128, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 168, 128, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@keyframes progressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-progress-fill {
+  transform-origin: left center;
+  animation: progressFill 6000ms linear forwards;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly where horizontal scrolling is allowed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Hide Kenyt chatbot and main site floating widgets on Bizone landing page */
+body:has(.biz-one-lp) [id*="kenyt"],
+body:has(.biz-one-lp) [class*="kenyt"],
+body:has(.biz-one-lp) iframe[src*="kenyt"],
+body:has(.biz-one-lp) .jhamtani-floating-widgets {
+  display: none !important;
+}
