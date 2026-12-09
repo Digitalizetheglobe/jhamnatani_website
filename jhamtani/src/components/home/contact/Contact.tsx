@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, BookOpen } from "lucide-react";
@@ -10,33 +10,147 @@ import {
   newslettersData,
 } from "@/components/monthly-newsletter/monthly-newsletter";
 
+const PDFJS_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+const PDFJS_WORKER_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+function loadPdfJs(): Promise<any> {
+  if (typeof window === "undefined") return Promise.reject(new Error("No window"));
+  const win = window as any;
+  if (win.pdfjsLib) {
+    win.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_CDN;
+    return Promise.resolve(win.pdfjsLib);
+  }
+
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector<HTMLScriptElement>(`script[src="${PDFJS_CDN}"]`);
+    if (existing) {
+      existing.addEventListener("load", () => {
+        win.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_CDN;
+        resolve(win.pdfjsLib);
+      });
+      existing.addEventListener("error", reject);
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = PDFJS_CDN;
+    script.onload = () => {
+      win.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_CDN;
+      resolve(win.pdfjsLib);
+    };
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
+function PdfCoverPreview({
+  pdfUrl,
+  date,
+  title,
+}: {
+  pdfUrl: string;
+  date: string;
+  title: string;
+}) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [rendered, setRendered] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    let renderTask: any = null;
+
+    const renderFirstPage = async () => {
+      try {
+        const pdfjsLib = await loadPdfJs();
+        const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+        if (cancelled) return;
+
+        const page = await pdf.getPage(1);
+        if (cancelled || !canvasRef.current) return;
+
+        const viewport = page.getViewport({ scale: 1.5 });
+        const canvas = canvasRef.current;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+
+        renderTask = page.render({ canvasContext: ctx, viewport });
+        await renderTask.promise;
+        if (!cancelled) setRendered(true);
+      } catch {
+        // Fallback cover card stays visible if PDF.js fails to render
+      }
+    };
+
+    renderFirstPage();
+
+    return () => {
+      cancelled = true;
+      if (renderTask?.cancel) {
+        try {
+          renderTask.cancel();
+        } catch {
+          // Ignore cancellation errors
+        }
+      }
+    };
+  }, [pdfUrl]);
+
+  return (
+    <>
+      {!rendered && (
+        <div className="absolute inset-0 bg-gradient-to-br from-[#FAF5F0] via-[#F2E9E1] to-[#E6D6C8] flex flex-col items-center justify-center p-6 text-center select-none">
+          <span className="text-[11px] uppercase tracking-[0.28em] text-[#a0725b] font-semibold">
+            Jhamtani • JTribe
+          </span>
+          <h4 className="mt-2 font-serif text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">
+            MONTHLY BUZZ
+          </h4>
+          <p className="mt-1 text-xs sm:text-sm uppercase tracking-[0.22em] text-zinc-600 font-medium">
+            {date}
+          </p>
+        </div>
+      )}
+      <canvas
+        ref={canvasRef}
+        aria-label={title}
+        className={`w-full h-full object-cover object-top transition-all duration-700 ease-out group-hover:scale-103 ${
+          rendered ? "opacity-100" : "opacity-0"
+        }`}
+      />
+    </>
+  );
+}
+
 export default function Contact() {
   const [selectedEdition, setSelectedEdition] = useState<NewsletterEdition | null>(null);
 
-  // Featured Edition (September 2026 - Latest on site)
+  // Featured Edition (October 2026 - Latest on site)
   const featuredEdition: NewsletterEdition =
-    newslettersData.find((n) => n.id === "september-2026") || newslettersData[0];
+    newslettersData.find((n) => n.id === "october-2026") || newslettersData[0];
 
-  // Right 4 Recent Editions (August, July, June, May 2026)
+  // Right 4 Recent Editions (September, August, July, June 2026)
   const recentEditions: {
     edition: NewsletterEdition;
     img: string;
   }[] = [
     {
-      edition: newslettersData.find((n) => n.id === "august-2026") || newslettersData[1],
+      edition: newslettersData.find((n) => n.id === "september-2026") || newslettersData[1],
+      img: "/assets/newsletter/covers/september-2026.webp",
+    },
+    {
+      edition: newslettersData.find((n) => n.id === "august-2026") || newslettersData[2],
       img: "/assets/newsletter/covers/august-2026.webp",
     },
     {
-      edition: newslettersData.find((n) => n.id === "july-2026") || newslettersData[2],
+      edition: newslettersData.find((n) => n.id === "july-2026") || newslettersData[3],
       img: "/assets/newsletter/covers/july-2026.webp",
     },
     {
-      edition: newslettersData.find((n) => n.id === "june-2026") || newslettersData[3],
+      edition: newslettersData.find((n) => n.id === "june-2026") || newslettersData[4],
       img: "/assets/newsletter/covers/june-2026.webp",
-    },
-    {
-      edition: newslettersData.find((n) => n.id === "may-2026") || newslettersData[4],
-      img: "/assets/newsletter/covers/may-2026.webp",
     },
   ];
 
@@ -82,12 +196,20 @@ export default function Contact() {
 
                 {/* Large Featured Magazine Cover Image with Badge */}
                 <div className="relative w-full h-[280px] sm:h-[350px] rounded-[24px] overflow-hidden select-none bg-zinc-950 flex items-center justify-center">
-                  <Image
-                    src={featuredEdition.coverImage || "/assets/newsletter/covers/september-2026.webp"}
-                    alt={featuredEdition.title}
-                    fill
-                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-103"
-                  />
+                  {featuredEdition.coverImage ? (
+                    <Image
+                      src={featuredEdition.coverImage}
+                      alt={featuredEdition.title}
+                      fill
+                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-103"
+                    />
+                  ) : (
+                    <PdfCoverPreview
+                      pdfUrl={featuredEdition.pdfUrl}
+                      date={featuredEdition.date}
+                      title={featuredEdition.title}
+                    />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent pointer-events-none" />
                   
                   {/* Badge */}
