@@ -1,7 +1,12 @@
+import { CMS_BASE_URL } from "@/services/api";
+
 const MDOC_ENDPOINT =
   "https://jhamtani.maksoftbox.com/MDocBoxAPI/MdocAddEnquiryORTeleCalling/";
 
 const MDOC_API_KEY = "0f696337-895d-4ab1-aef9-0400191a7b2d";
+
+export const BIZONE_FORM_ID = "b48e97ff-67d2-404e-8085-e586e607b64f";
+const BIZONE_FORM_SUBMIT_PATH = `/api/forms/forms/${BIZONE_FORM_ID}/submit`;
 
 export interface SubmitEnquiryParams {
   name: string;
@@ -120,7 +125,98 @@ function collectUtmParams(): Record<string, string> {
   return merged;
 }
 
-export async function submitEnquiry(
+async function submitToBizOneFormApi(
+  params: SubmitEnquiryParams
+): Promise<SubmitEnquiryResult> {
+  const cleanName = params.name.trim();
+  const cleanPhone = params.phone.replace(/\D/g, "");
+  const cleanEmail = params.email.trim();
+  const cleanMessage = (params.remark || params.formSource || "Website Enquiry")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const payload = {
+    data: {
+      n: cleanName,
+      f: cleanName,
+      name: cleanName,
+      fullName: cleanName,
+      "Your Name": cleanName,
+      e: cleanEmail,
+      email: cleanEmail,
+      emailAddress: cleanEmail,
+      "Email Address": cleanEmail,
+      p: cleanPhone,
+      phone: cleanPhone,
+      phoneNumber: cleanPhone,
+      mobile: cleanPhone,
+      "Phone Number": cleanPhone,
+      project_of_interes: "Jhamtani Bizone",
+      project_of_interest: "Jhamtani Bizone",
+      project: "Jhamtani Bizone",
+      projectOfInterest: "Jhamtani Bizone",
+      "Project of Interest": "Jhamtani Bizone",
+      m: cleanMessage,
+      message: cleanMessage,
+      Message: cleanMessage,
+      formSource: params.formSource,
+      consent: true,
+    },
+  };
+
+  try {
+    const targetUrl =
+      typeof window !== "undefined"
+        ? BIZONE_FORM_SUBMIT_PATH
+        : `${CMS_BASE_URL}${BIZONE_FORM_SUBMIT_PATH}`;
+
+    let response = await fetch(targetUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      const directUrl = `${CMS_BASE_URL}${BIZONE_FORM_SUBMIT_PATH}`;
+      if (directUrl !== targetUrl) {
+        response = await fetch(directUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+      }
+    }
+
+    const resData = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      console.warn(
+        `[BizOne Form API] Failed response (HTTP ${response.status}):`,
+        resData
+      );
+      return {
+        ok: false,
+        error:
+          resData?.message ||
+          resData?.error ||
+          "Unable to submit your enquiry right now. Please try again.",
+      };
+    }
+
+    return { ok: true, id: resData?.id ?? null };
+  } catch (err) {
+    console.warn("[BizOne Form API] Request error:", err);
+    return {
+      ok: false,
+      error: "Unable to connect to the server. Please try again shortly.",
+    };
+  }
+}
+
+async function submitToMdocCrm(
   params: SubmitEnquiryParams
 ): Promise<SubmitEnquiryResult> {
   try {
@@ -232,4 +328,25 @@ export async function submitEnquiry(
       error: "Unable to connect to the server. Please try again shortly.",
     };
   }
+}
+
+export async function submitEnquiry(
+  params: SubmitEnquiryParams
+): Promise<SubmitEnquiryResult> {
+  const [formResult, mdocResult] = await Promise.all([
+    submitToBizOneFormApi(params),
+    submitToMdocCrm(params),
+  ]);
+
+  if (formResult.ok || mdocResult.ok) {
+    return { ok: true, id: formResult.id ?? mdocResult.id ?? null };
+  }
+
+  return {
+    ok: false,
+    error:
+      formResult.error ||
+      mdocResult.error ||
+      "Unable to submit your enquiry right now. Please try again.",
+  };
 }

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { submitAceAyodhyaEnquiry } from "./lib/submitEnquiry";
 
 const CONFIG_OPTIONS = [
   "2 BHK S (805 Sq.Ft.)",
@@ -20,6 +21,7 @@ export default function EnquiryModal({ isOpen, onClose, initialContext = "" }) {
   const [config, setConfig] = useState(initialContext || CONFIG_OPTIONS[0]);
   const [authorized, setAuthorized] = useState(false);
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
 
   const clearError = (field) =>
     setErrors((prev) => (prev[field] ? { ...prev, [field]: "" } : prev));
@@ -69,11 +71,28 @@ export default function EnquiryModal({ isOpen, onClose, initialContext = "" }) {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
+
     const nextErrors = validate();
     setErrors(nextErrors);
     if (Object.values(nextErrors).some(Boolean)) return;
+
+    setSubmitting(true);
+    const result = await submitAceAyodhyaEnquiry({
+      name: name.trim(),
+      phone: phone.replace(/\D/g, ""),
+      email: email.trim(),
+      config,
+      sourceDescription: "Ace Ayodhya Landing Page - Popup Enquiry Modal",
+    });
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setErrors((prev) => ({ ...prev, submit: result.error }));
+      return;
+    }
 
     try {
       sessionStorage.setItem(
@@ -235,10 +254,16 @@ export default function EnquiryModal({ isOpen, onClose, initialContext = "" }) {
                 {errors.consent && <p className="form-error-msg">{errors.consent}</p>}
               </div>
 
+              {errors.submit && <p className="form-error-msg">{errors.submit}</p>}
+
               {/* Submit Button */}
               <div className="enquire-submit-wrap">
-                <button type="submit" className="enquire-modal-submit-btn">
-                  Submit
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="enquire-modal-submit-btn"
+                >
+                  {submitting ? "Submitting..." : "Submit"}
                 </button>
               </div>
             </form>

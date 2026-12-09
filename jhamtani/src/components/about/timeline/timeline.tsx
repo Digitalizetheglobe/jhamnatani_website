@@ -24,7 +24,6 @@ interface YearEntry {
   cx: number;
   cy: number;
   above?: boolean;
-  hl?: boolean;
   isVert?: boolean;
 }
 
@@ -117,7 +116,6 @@ const years: YearEntry[] = [
     nx: 770, ny: 320, dx: 830,
     cx: (830 / VB_W) * 100,
     cy: (305 / VB_H) * 100,
-    hl: true,
   },
 
   // Column 3 (x=1070), going down from y=110 to y=980
@@ -134,7 +132,6 @@ const years: YearEntry[] = [
     nx: 1070, ny: 370, dx: 1130,
     cx: (1130 / VB_W) * 100,
     cy: (355 / VB_H) * 100,
-    hl: true,
   },
   {
     year: "2025",
@@ -389,16 +386,11 @@ export default function AboutTimeline() {
                 </div>
               )}
 
-              {/* Year badge & milestone tag */}
+              {/* Year badge */}
               <div className={`flex items-center gap-2 ${yr.isVert ? "justify-center" : ""}`}>
                 <div className="tl-badge" style={{ ...badgeStyle, opacity: 0 }}>
                   {yr.year}
                 </div>
-                {yr.hl && (
-                  <span className="tl-badge opacity-0 text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-[#C59B4E]/15 text-[#8B6914] border border-[#C59B4E]/30 rounded">
-                    Key Milestone
-                  </span>
-                )}
               </div>
 
               {/* Projects listed below badge */}
@@ -446,11 +438,6 @@ export default function AboutTimeline() {
                       <div className="inline-block" style={{ ...badgeStyle, fontSize: "14px" }}>
                         {yr.year}
                       </div>
-                      {yr.hl && (
-                        <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 bg-[#C59B4E]/15 text-[#8B6914] border border-[#C59B4E]/30 rounded">
-                          Key Milestone
-                        </span>
-                      )}
                     </div>
                     <div className="space-y-1">
                       {yr.projects.map((p, pi) => {
@@ -511,11 +498,6 @@ export default function AboutTimeline() {
                   <div className="inline-block" style={{ ...badgeStyle, fontSize: "13px", padding: "3px 12px" }}>
                     {yr.year}
                   </div>
-                  {yr.hl && (
-                    <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 bg-[#C59B4E]/15 text-[#8B6914] border border-[#C59B4E]/30 rounded">
-                      Key Milestone
-                    </span>
-                  )}
                 </div>
 
                 <div className="space-y-1 mt-1">

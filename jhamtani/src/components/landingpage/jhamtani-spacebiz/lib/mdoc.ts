@@ -1,6 +1,9 @@
+import { submitCmsLandingForm } from "@/services/api";
+
 export const MDOC_ENDPOINT =
   "https://jhamtani.maksoftbox.com//MDocBoxAPI/MdocAddEnquiryORTeleCalling/";
 export const MDOC_API_KEY = "b8da4b1f-f077-4450-a171-5ff45434c18a";
+const SPACEBIZ_FORM_ID = "2b662a69-d8a8-4814-a85e-ff44cbc70758";
 
 export interface MdocSubmitData {
   name: string;
@@ -46,7 +49,7 @@ export function getMdocSource(utmSource?: string): { source: string; sourceDetai
   return { source: "Website", sourceDetail: "Website" };
 }
 
-export async function submitToMdocCrm(data: MdocSubmitData): Promise<{ ok: boolean; message: string; id?: string }> {
+async function pushLeadToMdoc(data: MdocSubmitData): Promise<{ ok: boolean; message: string; id?: string }> {
   // EnquiryDate format YYYY-MM-DD in IST
   const enquiryDate = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Kolkata",
@@ -183,5 +186,40 @@ export async function submitToMdocCrm(data: MdocSubmitData): Promise<{ ok: boole
   return {
     ok: false,
     message: errMessage,
+  };
+}
+
+export async function submitToMdocCrm(
+  data: MdocSubmitData
+): Promise<{ ok: boolean; message: string; id?: string }> {
+  const [cmsResult, mdocResult] = await Promise.all([
+    submitCmsLandingForm({
+      formId: SPACEBIZ_FORM_ID,
+      name: data.name,
+      email: data.email,
+      phone: data.mobile,
+      project: "Jhamtani Spacebiz",
+      config: data.spaceType,
+      message: data.message || `Selected Space: ${data.spaceType}`,
+      formSource: data.utmCampaign || "Jhamtani Spacebiz Landing Page",
+    }),
+    pushLeadToMdoc(data).catch((err) => ({
+      ok: false,
+      message: err instanceof Error ? err.message : "CRM submission failed",
+      id: undefined,
+    })),
+  ]);
+
+  if (cmsResult.ok || mdocResult.ok) {
+    return {
+      ok: true,
+      message: mdocResult.ok ? mdocResult.message : "Successfully Added.",
+      id: mdocResult.id ?? cmsResult.id ?? undefined,
+    };
+  }
+
+  return {
+    ok: false,
+    message: cmsResult.error || mdocResult.message || "Submission failed. Please try again.",
   };
 }

@@ -1,9 +1,10 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { contact, img } from "./lib/data";
+import { submitAceAyodhyaEnquiry } from "./lib/submitEnquiry";
 
 const CONFIG_OPTIONS = [
   "2 BHK Luxury",
@@ -17,9 +18,12 @@ export default function Visit({ interest, setInterest }) {
   const router = useRouter();
   const [note, setNote] = useState("");
   const [authorized, setAuthorized] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  const send = (e) => {
+  const send = async (e) => {
     e.preventDefault();
+    if (submitting) return;
+
     const f = new FormData(e.currentTarget);
     const name = String(f.get("name") || "").trim();
     const phone = String(f.get("phone") || "").replace(/\D/g, "");
@@ -37,6 +41,22 @@ export default function Visit({ interest, setInterest }) {
     if (!selectedConfig) return setNote("Please select a preferred configuration");
     if (!authorized) return setNote("Please accept the terms to continue");
 
+    setNote("");
+    setSubmitting(true);
+    const result = await submitAceAyodhyaEnquiry({
+      name,
+      phone,
+      email,
+      config,
+      sourceDescription: "Ace Ayodhya Landing Page - Visit Form",
+    });
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setNote(result.error);
+      return;
+    }
+
     try {
       sessionStorage.setItem(
         "aceAyodhyaEnquiry",
@@ -44,7 +64,6 @@ export default function Visit({ interest, setInterest }) {
       );
     } catch {}
 
-    setNote("");
     router.push("/landingpage/ace-ayodhya/thank-you");
   };
 
@@ -230,8 +249,8 @@ export default function Visit({ interest, setInterest }) {
               </div>
 
               {/* Pill Button: SCHEDULE A PRIVATE VISIT -> */}
-              <button type="submit" className="consult-submit-pill">
-                <span>SCHEDULE A PRIVATE VISIT</span>
+              <button type="submit" disabled={submitting} className="consult-submit-pill">
+                <span>{submitting ? "SUBMITTING..." : "SCHEDULE A PRIVATE VISIT"}</span>
                 <span className="submit-arrow" aria-hidden="true">
                   â†’
                 </span>
