@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
@@ -132,6 +133,14 @@ fbq('track', 'PageView');`,
           />
         </noscript>
         {/* End Meta Pixel Code */}
+
+                <Script
+          src="https://webpilot-api.ankushjain.in/sdk.js"
+          data-site-id="wp_fc07f39ba0496848"
+          strategy="afterInteractive"
+        />
+
+    
       </head>
       <body
         suppressHydrationWarning
