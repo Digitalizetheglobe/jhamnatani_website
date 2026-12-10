@@ -680,6 +680,104 @@ export async function submitMainEnquiryForm(
   }
 }
 
+export interface CmsLandingFormPayload {
+  formId: string;
+  name: string;
+  email: string;
+  phone: string;
+  project: string;
+  config?: string;
+  message?: string;
+  formSource?: string;
+}
+
+/**
+ * Submits a landing page lead to `/api/forms/forms/{formId}/submit`
+ * with fallback to `${CMS_BASE_URL}/api/forms/forms/{formId}/submit`.
+ */
+export async function submitCmsLandingForm(
+  data: CmsLandingFormPayload
+): Promise<{ ok: boolean; id?: string | null; error?: string }> {
+  const cleanName = data.name.trim();
+  const cleanPhone = data.phone.replace(/\D/g, "");
+  const cleanEmail = data.email.trim();
+  const cleanMessage = (data.message || data.config || data.formSource || "Website Enquiry")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const payload = {
+    data: {
+      n: cleanName,
+      f: cleanName,
+      name: cleanName,
+      fullName: cleanName,
+      "Your Name": cleanName,
+      e: cleanEmail,
+      email: cleanEmail,
+      emailAddress: cleanEmail,
+      "Email Address": cleanEmail,
+      p: cleanPhone,
+      phone: cleanPhone,
+      phoneNumber: cleanPhone,
+      mobile: cleanPhone,
+      "Phone Number": cleanPhone,
+      project_of_interes: data.project,
+      project_of_interest: data.project,
+      project: data.project,
+      projectOfInterest: data.project,
+      "Project of Interest": data.project,
+      config: data.config || "",
+      m: cleanMessage,
+      message: cleanMessage,
+      Message: cleanMessage,
+      formSource: data.formSource || "",
+      consent: true,
+    },
+  };
+
+  const path = `/api/forms/forms/${data.formId}/submit`;
+  const targetUrl = typeof window !== "undefined" ? path : `${CMS_BASE_URL}${path}`;
+
+  try {
+    let response = await fetch(targetUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      const directUrl = `${CMS_BASE_URL}${path}`;
+      if (directUrl !== targetUrl) {
+        response = await fetch(directUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+      }
+    }
+
+    const resData = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      console.warn(`[CMS Form API] Failed response (HTTP ${response.status}):`, resData);
+      return {
+        ok: false,
+        error:
+          resData?.message ||
+          resData?.error ||
+          "Unable to submit your enquiry right now. Please try again.",
+      };
+    }
+
+    return { ok: true, id: resData?.id ?? null };
+  } catch (err) {
+    console.warn("[CMS Form API] Request error:", err);
+    return {
+      ok: false,
+      error: "Unable to connect to the server. Please try again shortly.",
+    };
+  }
+}
+
 // ==========================================
 // Career Jobs API Interfaces & Method
 // ==========================================

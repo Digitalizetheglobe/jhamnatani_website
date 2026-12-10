@@ -127,22 +127,22 @@ export default function Hero() {
   return (
     <div ref={containerRef} className="relative w-full bg-[#EFECE6] h-[300vh]">
       {/* Sticky viewport container */}
-      <section className="sticky top-0 w-full text-[#2B2B2B] overflow-hidden h-screen pt-16 sm:pt-20 lg:pt-24 flex flex-col lg:flex-row">
+      <section className="sticky top-0 w-full text-[#2B2B2B] overflow-hidden h-screen pt-28 sm:pt-32 lg:pt-32 flex flex-col lg:flex-row">
         {/* Left Content Area */}
-        <div className="w-full lg:w-1/2 flex justify-end h-full">
-          <div className="w-full max-w-[640px] px-6 sm:px-10 lg:px-14 py-4 lg:py-6 flex flex-col justify-center h-full space-y-4 sm:space-y-5 overflow-y-auto lg:overflow-visible">
+        <div className="w-full lg:w-1/2 flex justify-end flex-1 min-h-0 lg:flex-none lg:h-full overflow-y-auto">
+          <div className="w-full max-w-[640px] px-6 sm:px-10 lg:px-14 py-4 lg:py-5 my-auto flex flex-col space-y-3 sm:space-y-4">
             {/* Top Fixed Area: Main Headline & Descriptive Text */}
             <motion.div
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-50px" }}
-              className="space-y-3 sm:space-y-4"
+              className="space-y-2.5 sm:space-y-3"
             >
               {/* Main Headline */}
               <motion.h1
                 variants={itemVariants}
-                className="font-serif text-2xl sm:text-3xl lg:text-[36px] leading-[1.15] text-[#A0725B] font-light tracking-tight"
+                className="font-serif text-2xl sm:text-3xl lg:text-[32px] xl:text-[36px] leading-[1.15] text-[#A0725B] font-light tracking-tight"
               >
                 A promise that <br />
                 doesn't end at possession.
@@ -164,7 +164,7 @@ export default function Hero() {
             </motion.div>
 
             {/* Continuous Vertical Content Accordion */}
-            <div className="space-y-3 sm:space-y-4 pt-2">
+            <div className="space-y-2.5 sm:space-y-3 pt-1">
               {SECTIONS.map((section, idx) => {
                 const isActive = idx === activeIndex;
 
@@ -172,7 +172,7 @@ export default function Hero() {
                   <div
                     key={section.id}
                     onClick={() => handleSectionClick(idx)}
-                    className="group transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer overflow-hidden pb-3 sm:pb-4 border-b border-[#2B2B2B]/10 last:border-b-0"
+                    className="group transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer overflow-hidden pb-2.5 sm:pb-3 border-b border-[#2B2B2B]/10 last:border-b-0"
                   >
                     {/* Section Header */}
                     <div className="flex items-center justify-between">
@@ -180,8 +180,8 @@ export default function Hero() {
                         <h2
                           className={`font-serif transition-all duration-500 ${
                             isActive
-                              ? "text-xl sm:text-2xl lg:text-[34px] text-[#A0725B] font-medium leading-tight"
-                              : "text-xl sm:text-2xl lg:text-[34px] text-[#2B2B2B]/35 group-hover:text-[#2B2B2B]/65 font-light leading-tight"
+                              ? "text-xl sm:text-2xl lg:text-[28px] xl:text-[34px] text-[#A0725B] font-medium leading-tight"
+                              : "text-xl sm:text-2xl lg:text-[28px] xl:text-[34px] text-[#2B2B2B]/35 group-hover:text-[#2B2B2B]/65 font-light leading-tight"
                           }`}
                         >
                           {section.title}
@@ -195,12 +195,12 @@ export default function Hero() {
                       animate={{
                         height: isActive ? "auto" : 0,
                         opacity: isActive ? 1 : 0,
-                        marginTop: isActive ? 14 : 0,
+                        marginTop: isActive ? 10 : 0,
                       }}
                       transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <ul className="space-y-2.5 font-sans text-xs sm:text-[14px] text-[#2B2B2B] leading-relaxed pl-1">
+                      <ul className="space-y-2 font-sans text-xs sm:text-[13px] xl:text-[14px] text-[#2B2B2B] leading-relaxed pl-1">
                         {section.points.map((point, pIdx) => (
                           <motion.li
                             key={pIdx}

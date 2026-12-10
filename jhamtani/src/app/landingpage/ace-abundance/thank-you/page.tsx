@@ -45,13 +45,6 @@ function ThankYouContent() {
       </p>
 
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
-        <Link
-          href="/landingpage/ace-abundance"
-          className="group relative inline-flex items-center justify-center gap-3 bg-[#26231f] text-white px-8 py-3.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5"
-        >
-          <span className="relative z-10">←</span>
-          <span className="relative z-10">Back to Home</span>
-        </Link>
         <a
           href="tel:+917026260354"
           className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-[#e2d9c8] hover:border-[#a8884f] bg-[#fbf8f2] text-[#26231f] text-xs uppercase tracking-[0.18em] font-medium transition-colors"

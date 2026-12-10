@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
@@ -11,7 +12,58 @@ const POINTS = [
   "Develops the overall personality and confidence in working women.",
 ];
 
+const IMAGES = [
+  {
+    src: "/assets/permission/shakti-edge-3.webp",
+    alt: "Shakti Edge - Empowering Women. Enabling Leaders.",
+  },
+  {
+    src: "/assets/permission/shakti-edge-2.webp",
+    alt: "Shakti Edge - Team & Core Values",
+  },
+];
+
 export default function ShaktiEdge() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    }
+    setActiveIndex(0);
+
+    const handleScroll = () => {
+      if (!containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+      const totalScrollable = rect.height - windowHeight;
+
+      if (totalScrollable <= 0) {
+        setActiveIndex(0);
+        return;
+      }
+
+      const currentScroll = -rect.top;
+      const progress = Math.max(0, Math.min(1, currentScroll / totalScrollable));
+      setActiveIndex(progress < 0.5 ? 0 : 1);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    const t1 = setTimeout(handleScroll, 50);
+    const t2 = setTimeout(handleScroll, 150);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, []);
+
   const containerVariants = {
     hidden: {},
     visible: {
@@ -34,19 +86,17 @@ export default function ShaktiEdge() {
   };
 
   return (
-    <div className="w-full bg-[#EFECE6] min-h-screen text-[#2B2B2B] pt-24 lg:pt-2 flex flex-col justify-between">
-      <section className="w-full flex-1 flex flex-col lg:flex-row items-stretch">
+    <div ref={containerRef} className="relative w-full bg-[#EFECE6] h-[200vh]">
+      <section className="sticky top-0 w-full text-[#2B2B2B] overflow-hidden h-screen pt-16 sm:pt-20 lg:pt-24 flex flex-col lg:flex-row">
         {/* Left Content Area */}
-        <div className="w-full lg:w-1/2 flex justify-end items-center py-8 lg:py-12">
-          <div className="w-full max-w-[640px] px-6 sm:px-10 lg:px-14 flex flex-col justify-center space-y-6 sm:space-y-8">
+        <div className="w-full lg:w-1/2 flex justify-end h-full">
+          <div className="w-full max-w-[640px] px-6 sm:px-10 lg:px-14 py-4 lg:py-6 flex flex-col justify-center h-full space-y-6 sm:space-y-8 overflow-y-auto lg:overflow-visible">
             <motion.div
               variants={containerVariants}
               initial="hidden"
               animate="visible"
               className="space-y-4 sm:space-y-5"
             >
-
-
               {/* Main Headline */}
               <motion.h1
                 variants={itemVariants}
@@ -88,24 +138,41 @@ export default function ShaktiEdge() {
           </div>
         </div>
 
-        {/* Right Side Image Banner */}
-        <div className="w-full lg:w-1/2 relative min-h-[360px] sm:min-h-[440px] lg:min-h-[600px] overflow-hidden">
-          <motion.div
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full h-full min-h-[360px] sm:min-h-[440px] lg:min-h-[600px]"
-          >
-            <Image
-              src="/assets/permission/03_Shakti_Edge.webp"
-              alt="Shakti Edge - Empowering Women. Enabling Leaders."
-              fill
-              priority
-              className="object-cover object-center"
-            />
-            {/* Subtle shadow gradient overlay at top edge */}
-            <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-black/20 to-transparent pointer-events-none" />
-          </motion.div>
+        {/* Right Side Image Banner Stack (Layered sliding curtain reveal) */}
+        <div className="w-full lg:w-1/2 relative min-h-[300px] sm:min-h-[400px] lg:h-full overflow-hidden">
+          {IMAGES.map((img, idx) => {
+            const isPassed = idx < activeIndex;
+            const isUpcoming = idx > activeIndex;
+
+            return (
+              <motion.div
+                key={img.src}
+                initial={false}
+                animate={{
+                  y: isUpcoming ? "100%" : "0%",
+                  opacity: isUpcoming ? 0 : 1,
+                  scale: isPassed ? 0.95 : 1,
+                }}
+                transition={{
+                  duration: 0.9,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                style={{ zIndex: idx }}
+                className="absolute inset-0 w-full h-full overflow-hidden"
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  priority={idx === 0}
+                  className="object-cover object-center"
+                />
+                {idx > 0 && (
+                  <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-black/30 to-transparent pointer-events-none" />
+                )}
+              </motion.div>
+            );
+          })}
         </div>
       </section>
     </div>

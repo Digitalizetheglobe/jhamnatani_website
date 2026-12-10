@@ -131,7 +131,6 @@ export default function Header() {
   const clipPathClosed = "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)";
 
   const isSolidPage =
-    pathname === "hamesha-aapke-saath" ||
     pathname === "/j-tribe" ||
     pathname === "/shakti-edge";
 

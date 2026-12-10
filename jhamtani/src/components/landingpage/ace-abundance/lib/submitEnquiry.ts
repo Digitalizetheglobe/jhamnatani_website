@@ -1,3 +1,7 @@
+import { submitCmsLandingForm } from "@/services/api";
+
+const ACE_ABUNDANCE_FORM_ID = "2b662a69-d8a8-4814-a85e-ff44cbc70758";
+
 export interface EnquiryPayload {
   name: string;
   mobile: string;
@@ -67,20 +71,40 @@ export function validateEnquiryForm(fields: EnquiryFormFields): {
 }
 
 /**
- * Submits a lead enquiry silently in the background to `/api/enquiry`,
- * which forwards the lead to both the MaksoftBox MDocBoxAPI and `enquiry@jhamtani.com`
- * without opening any external mail application.
+ * Submits a lead enquiry to both the CMS Form API
+ * (`/api/forms/forms/2b662a69-d8a8-4814-a85e-ff44cbc70758/submit`)
+ * and `/api/enquiry`, which forwards the lead to MaksoftBox MDocBoxAPI and `enquiry@jhamtani.com`.
  */
 export async function submitEnquiry(payload: EnquiryPayload): Promise<boolean> {
-  try {
-    const res = await fetch("/api/enquiry", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    return res.ok;
-  } catch (err) {
-    console.error("Enquiry submission failed:", err);
-    return false;
-  }
+  const submitEnquiryApi = async () => {
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      return res.ok;
+    } catch (err) {
+      console.error("Enquiry submission failed:", err);
+      return false;
+    }
+  };
+
+  const [cmsResult, enquiryOk] = await Promise.all([
+    submitCmsLandingForm({
+      formId: ACE_ABUNDANCE_FORM_ID,
+      name: payload.name,
+      email: payload.email,
+      phone: payload.mobile,
+      project: "ACE Abundance",
+      config: payload.config,
+      message: payload.config
+        ? `Configuration: ${payload.config} (${payload.source})`
+        : payload.source,
+      formSource: payload.source,
+    }),
+    submitEnquiryApi(),
+  ]);
+
+  return cmsResult.ok || enquiryOk;
 }
