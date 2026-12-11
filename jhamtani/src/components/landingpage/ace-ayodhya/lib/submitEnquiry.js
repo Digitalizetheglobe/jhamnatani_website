@@ -1,52 +1,72 @@
 import { submitCmsLandingForm } from "@/services/api";
 
 const ACE_AYODHYA_FORM_ID = "2b662a69-d8a8-4814-a85e-ff44cbc70758";
+const ACE_AYODHYA_ACX_ENDPOINT = "https://liteapi.absolutecx.com/api/v1/public/leads";
+const ACE_AYODHYA_ACX_CAPTURE_KEY =
+  "acx_lc_091fe863_JglHk0gefepSDppIW9pjThU7ySjmjrS3TUw0RCBGgf0";
 
-const UTM_QUERY_TO_FIELD = {
-  utm_source: "UtmCampaignSource",
-  utm_campaign: "UtmCampaignName",
-  utm_id: "UtmCampaignId",
-  utm_ad_id: "UtmCampaignAdId",
-  utm_adset_id: "UtmCampaignAdsetId",
-  utm_medium: "UtmCampaignMedium",
-  utm_content: "UtmCampaignContent",
-  utm_term: "UtmCampaignTerm",
-  utm_country: "UtmCampaignCountry",
-  utm_state: "UtmCampaignState",
-  utm_city: "UtmCampaignCity",
-  utm_pincode: "UtmCampaignPincode",
-  utm_adgroup: "UtmAdGroup",
-  utm_project_id: "UtmProjectId",
-  utm_device: "UtmDevice",
-  utm_device_model: "UtmDeviceModel",
-  utm_extension_id: "UtmExtensionId",
-};
-
-function readUtmParams() {
-  if (typeof window === "undefined") return {};
-  const params = new URLSearchParams(window.location.search);
-  const utm = {};
-  for (const [queryKey, mdocField] of Object.entries(UTM_QUERY_TO_FIELD)) {
-    const value = params.get(queryKey);
-    if (value) utm[mdocField] = value;
-  }
-  return utm;
+function readCookie(name) {
+  if (typeof document === "undefined") return "";
+  const match = document.cookie.match("(?:^|; )" + name + "=([^;]*)");
+  return match ? decodeURIComponent(match[1]) : "";
 }
 
-async function submitToMdocProxy(payload) {
+async function submitToAbsoluteCx(payload) {
   try {
-    const res = await fetch("/api/ace-ayodhya-enquiry", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...payload, ...readUtmParams() }),
+    const query =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search)
+        : new URLSearchParams();
+
+    const body = {
+      name: String(payload.name || "").trim(),
+      phone: String(payload.phone || "").trim(),
+      email: String(payload.email || "").trim(),
+      message: String(payload.message || payload.config || payload.sourceDescription || "").trim(),
+      website: String(payload.website || ""),
+      policyCode: "",
+      atk: query.get("atk"),
+      utm_source: query.get("utm_source"),
+      utm_medium: query.get("utm_medium"),
+      utm_campaign: query.get("utm_campaign"),
+      utm_content: query.get("utm_content"),
+      gclid: query.get("gclid"),
+      fbclid: query.get("fbclid"),
+      fbp: readCookie("_fbp"),
+      fbc: readCookie("_fbc"),
+      landingUrl: typeof window !== "undefined" ? window.location.href : "",
+      referrer: typeof document !== "undefined" ? document.referrer : "",
+    };
+
+    Object.keys(body).forEach((key) => {
+      if (!body[key]) delete body[key];
     });
-    const json = await res.json().catch(() => ({}));
-    if (res.ok && json.ok) {
+
+    const res = await fetch(ACE_AYODHYA_ACX_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Capture-Key": ACE_AYODHYA_ACX_CAPTURE_KEY,
+      },
+      body: JSON.stringify(body),
+    });
+
+    const answer = await res.json().catch(() => null);
+
+    if (typeof window !== "undefined" && window.fbq && answer?.data?.eventId) {
+      window.fbq("track", "Lead", {}, { eventID: answer.data.eventId });
+    }
+
+    if (res.ok) {
       return { ok: true };
     }
-    return { ok: false, error: json.error || "Unable to submit enquiry. Please try again." };
+
+    return {
+      ok: false,
+      error: answer?.message || answer?.error || "Unable to submit enquiry. Please try again.",
+    };
   } catch (err) {
-    console.error("Ace Ayodhya enquiry submission error:", err);
+    console.error("Ace Ayodhya AbsoluteCX enquiry submission error:", err);
     return { ok: false, error: "Network error. Please try again." };
   }
 }
@@ -54,10 +74,10 @@ async function submitToMdocProxy(payload) {
 /**
  * Submits an Ace Ayodhya landing page enquiry to both the CMS Form API
  * (`/api/forms/forms/2b662a69-d8a8-4814-a85e-ff44cbc70758/submit`)
- * and `/api/ace-ayodhya-enquiry` (MDOC PUSH API).
+ * and AbsoluteCX Lead Capture API (`https://liteapi.absolutecx.com/api/v1/public/leads`).
  */
 export async function submitAceAyodhyaEnquiry(payload) {
-  const [cmsResult, mdocResult] = await Promise.all([
+  const [cmsResult, acxResult] = await Promise.all([
     submitCmsLandingForm({
       formId: ACE_AYODHYA_FORM_ID,
       name: String(payload.name || ""),
@@ -65,18 +85,18 @@ export async function submitAceAyodhyaEnquiry(payload) {
       phone: String(payload.phone || ""),
       project: "Ace Ayodhya",
       config: String(payload.config || ""),
-      message: String(payload.config || payload.sourceDescription || ""),
+      message: String(payload.message || payload.config || payload.sourceDescription || ""),
       formSource: String(payload.sourceDescription || "Ace Ayodhya Landing Page"),
     }),
-    submitToMdocProxy(payload),
+    submitToAbsoluteCx(payload),
   ]);
 
-  if (cmsResult.ok || mdocResult.ok) {
+  if (acxResult.ok) {
     return { ok: true };
   }
 
   return {
     ok: false,
-    error: cmsResult.error || mdocResult.error || "Unable to submit enquiry. Please try again.",
+    error: acxResult.error || cmsResult.error || "Unable to submit enquiry. Please try again.",
   };
 }

@@ -19,6 +19,7 @@ export default function EnquiryModal({ isOpen, onClose, initialContext = "" }) {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [config, setConfig] = useState(initialContext || CONFIG_OPTIONS[0]);
+  const [website, setWebsite] = useState("");
   const [authorized, setAuthorized] = useState(false);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
@@ -85,6 +86,8 @@ export default function EnquiryModal({ isOpen, onClose, initialContext = "" }) {
       phone: phone.replace(/\D/g, ""),
       email: email.trim(),
       config,
+      message: `${config} - Ace Ayodhya Landing Page - Popup Enquiry Modal`,
+      website,
       sourceDescription: "Ace Ayodhya Landing Page - Popup Enquiry Modal",
     });
     setSubmitting(false);
@@ -104,6 +107,7 @@ export default function EnquiryModal({ isOpen, onClose, initialContext = "" }) {
     setName("");
     setPhone("");
     setEmail("");
+    setWebsite("");
     setAuthorized(false);
     setErrors({});
     onClose();
@@ -152,7 +156,16 @@ export default function EnquiryModal({ isOpen, onClose, initialContext = "" }) {
 
           <div className="enquire-modal-divider" aria-hidden="true" />
 
-          <form onSubmit={handleSubmit} className="enquire-modal-form">
+          <form id="enquiry-form" onSubmit={handleSubmit} className="enquire-modal-form">
+              {/* Honeypot: leave hidden and empty. */}
+              <input
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                style={{ display: "none" }}
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+              />
               {/* Name Field */}
               <div className="enquire-field-group">
                 <label className="enquire-field-label" htmlFor="modal-name">NAME</label>
