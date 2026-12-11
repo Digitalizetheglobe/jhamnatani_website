@@ -186,8 +186,8 @@ export default function BlogsList({ limit }: { limit?: number } = {}) {
             {categories.map((cat) => {
               const count =
                 cat === "All"
-                  ? blogsData.length
-                  : blogsData.filter((i) => i.category === cat).length;
+                  ? allBlogs.length
+                  : allBlogs.filter((i) => i.category === cat).length;
               const isActive = selectedCategory === cat;
               const label = cat === "All" ? "ALL ARTICLES" : cat.toUpperCase();
               return (

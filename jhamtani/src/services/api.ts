@@ -1,5 +1,5 @@
 /**
- * Centralized API Service for Jhamtani Website
+ codcode* Centralized API Service for Jhamtani Website
  * All API calls and domain base configuration are managed in this single file.
  * To change the domain, update CMS_BASE_URL here or set NEXT_PUBLIC_CMS_URL in .env.
  */
@@ -189,6 +189,9 @@ export interface CmsNewslettersResponse {
  */
 export function getCmsMediaUrl(path: string, baseUrl: string = CMS_BASE_URL): string {
   if (!path) return "";
+  if (path.startsWith("http://api.jhamtani.com")) {
+    return path.replace("http://api.jhamtani.com", "https://api.jhamtani.com");
+  }
   if (path.startsWith("http://") || path.startsWith("https://")) {
     return path;
   }
@@ -978,7 +981,12 @@ export interface CmsBlogItem {
  */
 export async function getCmsBlogs(): Promise<CmsBlogItem[]> {
   try {
-    const response = await safeFetch(`${CMS_LOCATION_BASE_URL}/api/blogs`, {
+    const endpoint =
+      typeof window !== "undefined"
+        ? "/api/cms-blogs"
+        : `${CMS_LOCATION_BASE_URL}/api/blogs`;
+
+    const response = await safeFetch(endpoint, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -1011,16 +1019,18 @@ export async function getCmsBlogBySlugOrId(
   slugOrId: string
 ): Promise<CmsBlogItem | null> {
   try {
-    const response = await safeFetch(
-      `${CMS_LOCATION_BASE_URL}/api/blogs/${slugOrId}`,
-      {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        cache: "no-store",
-      }
-    );
+    const endpoint =
+      typeof window !== "undefined"
+        ? `/api/cms-blogs/${slugOrId}`
+        : `${CMS_LOCATION_BASE_URL}/api/blogs/${slugOrId}`;
+
+    const response = await safeFetch(endpoint, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      cache: "no-store",
+    });
 
     if (response && response.ok) {
       const data = await response.json();

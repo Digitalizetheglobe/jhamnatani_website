@@ -1,10 +1,12 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { blogsData } from "@/data/blogsData";
+import { blogsData, BlogPost, cmsBlogToBlogPost } from "@/data/blogsData";
+import { getCmsBlogs } from "@/services/api";
 
 interface WaveTextProps {
   text: string;
@@ -43,6 +45,38 @@ function WaveText({ text, letterDelay = 20 }: WaveTextProps) {
 }
 
 export default function Blog() {
+  const [displayedBlogs, setDisplayedBlogs] = useState<BlogPost[]>(blogsData);
+
+  useEffect(() => {
+    async function loadCmsBlogs() {
+      try {
+        const cmsItems = await getCmsBlogs();
+        if (cmsItems && cmsItems.length > 0) {
+          const converted = cmsItems
+            .filter((item) => item.isPublished !== false)
+            .map((item) => cmsBlogToBlogPost(item));
+          setDisplayedBlogs((prev) => {
+            const updated = [...prev];
+            converted.forEach((blog) => {
+              const existingIndex = updated.findIndex(
+                (b) => b.slug === blog.slug || b.id === blog.id
+              );
+              if (existingIndex !== -1) {
+                updated[existingIndex] = blog;
+              } else {
+                updated.unshift(blog);
+              }
+            });
+            return updated;
+          });
+        }
+      } catch (err) {
+        console.error("Error fetching CMS blogs:", err);
+      }
+    }
+    loadCmsBlogs();
+  }, []);
+
   return (
     <section
       id="blog"
@@ -83,7 +117,7 @@ export default function Blog() {
 
         {/* 3 Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {blogsData.slice(0, 3).map((item, idx) => (
+          {displayedBlogs.slice(0, 3).map((item, idx) => (
             <motion.article
               key={item.id}
               initial={{ opacity: 0, y: 30 }}

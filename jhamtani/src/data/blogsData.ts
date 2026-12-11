@@ -1,4 +1,4 @@
-import type { CmsBlogItem } from "@/services/api";
+import { getCmsMediaUrl, type CmsBlogItem } from "@/services/api";
 
 export interface BlogFAQ {
   question: string;
@@ -892,11 +892,14 @@ export function cmsBlogToBlogPost(cmsBlog: CmsBlogItem): BlogPost {
     (cmsBlog.categories && cmsBlog.categories.length > 0 ? cmsBlog.categories[0] : cmsBlog.category) ||
     "Real Estate";
 
-  const image =
+  const rawImage =
     cmsBlog.coverImage ||
     cmsBlog.uploadImage ||
     cmsBlog.image ||
     "/assets/blogs/default.webp";
+  const image = rawImage.startsWith("/assets/")
+    ? rawImage
+    : getCmsMediaUrl(rawImage);
 
   const dateObj =
     cmsBlog.publishedAt || cmsBlog.createdAt

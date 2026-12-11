@@ -20,6 +20,14 @@ const nextConfig: NextConfig = {
         source: "/api/forms/:path*",
         destination: `${backendUrl}/api/forms/:path*`,
       },
+      {
+        source: "/api/cms-blogs",
+        destination: `${backendUrl}/api/blogs`,
+      },
+      {
+        source: "/api/cms-blogs/:path*",
+        destination: `${backendUrl}/api/blogs/:path*`,
+      },
     ];
   },
 };
