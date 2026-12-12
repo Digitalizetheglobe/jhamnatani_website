@@ -1,0 +1,106 @@
+.ace-crossroads-lp {
+  background: var(--color-cream);
+  color: #18181b;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ace-crossroads-lp ::selection {
+  background: var(--color-copper);
+  color: #fff;
+}
+
+.ace-crossroads-lp section[id] {
+  scroll-margin-top: 0;
+}
+
+/* Word-by-word heading reveal (toggled by <SplitText />) */
+.split-word {
+  display: inline-block;
+  transform: translateY(110%) rotate(4deg);
+  opacity: 0;
+  transition:
+    transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.8s ease-out;
+}
+.is-visible .split-word {
+  transform: none;
+  opacity: 1;
+}
+
+/* Typed eyebrow characters */
+.type-char {
+  opacity: 0;
+  transition: opacity 0.05s linear;
+}
+.is-visible .type-char {
+  opacity: 1;
+}
+@keyframes caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.type-caret {
+  animation: caret 0.9s step-end infinite;
+}
+
+/* Footer scrubbed steps */
+.fstep {
+  --s: clamp(0, calc((var(--fp, 1) - var(--d, 0)) * 4), 1);
+  opacity: var(--s);
+  transform: translate3d(0, calc((1 - var(--s)) * 48px), 0);
+  will-change: opacity, transform;
+}
+.fletter {
+  --s: clamp(0, calc((var(--fp, 1) - var(--d, 0)) * 3), 1);
+  display: inline-block;
+  opacity: var(--s);
+  transform: translate3d(0, calc((1 - var(--s)) * 70%), 0);
+}
+
+/* Scroll reveal (toggled by <Reveal />) */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@keyframes dashflow {
+  to { stroke-dashoffset: -18; }
+}
+@keyframes ringpulse {
+  0% { transform: scale(0.15); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 0; }
+}
+@keyframes markerdrop {
+  0% { transform: translateY(-40px); opacity: 0; }
+  60% { transform: translateY(4px); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Floor plan rooms fade in on tab change */
+.plan-room {
+  animation: fadein 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .split-word, .type-char, .fstep, .fletter { opacity: 1 !important; transform: none !important; transition: none; }
+  .ace-crossroads-lp *, .ace-crossroads-lp *::before, .ace-crossroads-lp *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
