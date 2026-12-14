@@ -346,7 +346,7 @@ export default function ReferenceForm() {
             </div>
 
             {/* Handshake Vintage Ink Illustration */}
-            <div className="pt-8 sm:pt-12">
+            <div className="pt-16 sm:pt-20 lg:pt-24">
               <img
                 src="/assets/reference-form/handshake.webp"
                 alt="Jhamtani Customer Referral Handshake"
