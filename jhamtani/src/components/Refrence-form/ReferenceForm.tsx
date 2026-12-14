@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import { ENQUIRY_INBOX, sendFormEmail } from "@/services/api";
 
@@ -34,7 +34,7 @@ const INITIAL_FORM_DATA: ReferralFormData = {
   consent: false,
 };
 
-const CITY_OPTIONS = ["Pune", "Mumbai", "Thane", "Nashik", "Nagpur", "Other"];
+const CITY_OPTIONS = ["Pune", "Other"];
 
 const PROJECT_OPTIONS = [
   "ACE Ayodhya",
@@ -70,7 +70,11 @@ const BUDGET_OPTIONS = [
   "₹1 Cr – ₹1.5 Cr",
   "₹1.5 Cr – ₹2.5 Cr",
   "₹2.5 Cr – ₹4 Cr",
-  "₹4 Cr+",
+  "₹4 Cr – ₹6 Cr",
+  "₹6 Cr – ₹8 Cr",
+  "₹8 Cr – ₹10 Cr",
+  "₹10 Cr – ₹12 Cr",
+  "₹12 Cr – ₹15 Cr",
 ];
 
 const FIELD_CLASS =
@@ -172,6 +176,100 @@ function SectionTag({ title }: { title: string }) {
       <span className="font-sans text-[11px] sm:text-[12px] font-semibold tracking-[0.2em] uppercase text-[#9A7A5A] whitespace-nowrap">
         {title}
       </span>
+    </div>
+  );
+}
+
+function CustomSelect({
+  id,
+  value,
+  options,
+  placeholder,
+  hasError,
+  onChange,
+  onBlur,
+}: {
+  id: string;
+  value: string;
+  options: string[];
+  placeholder?: string;
+  hasError?: boolean;
+  onChange: (value: string) => void;
+  onBlur?: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) {
+        setOpen(false);
+        onBlur?.();
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        onBlur?.();
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [open, onBlur]);
+
+  return (
+    <div ref={rootRef} className="relative">
+      <button
+        id={id}
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((prev) => !prev)}
+        className={`${FIELD_CLASS} flex items-center justify-between gap-2 text-left cursor-pointer ${!value ? "text-[#94887E]" : "text-[#161514]"
+          } ${hasError ? ERROR_BORDER_CLASS : ""}`}
+      >
+        <span className="truncate">{value || placeholder || "Select"}</span>
+        <ChevronDown
+          className={`w-4 h-4 text-[#5E544C] shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""
+            }`}
+        />
+      </button>
+
+      {open && (
+        <ul
+          role="listbox"
+          className="absolute left-0 right-0 top-full z-50 mt-1 max-h-60 overflow-y-auto bg-white border border-[#DED2C7] shadow-[0_14px_34px_rgba(22,21,20,0.12)] py-1"
+        >
+          {options.map((option) => {
+            const isSelected = option === value;
+            return (
+              <li key={option}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={isSelected}
+                  onClick={() => {
+                    onChange(option);
+                    setOpen(false);
+                  }}
+                  className={`w-full px-4 py-2.5 text-left font-sans text-[14px] sm:text-[15px] flex items-center justify-between transition-colors cursor-pointer ${isSelected
+                    ? "bg-[#FAF5F0] text-[#9A7A5A] font-medium"
+                    : "text-[#161514] hover:bg-[#F5EBE1]/60"
+                    }`}
+                >
+                  <span>{option}</span>
+                  {isSelected && <Check className="w-4 h-4 text-[#9A7A5A] shrink-0" />}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }
@@ -320,7 +418,7 @@ export default function ReferenceForm() {
     <section className="w-full py-12 sm:py-16 lg:py-20 px-6 sm:px-10">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Editorial Heading + Contact + Handshake Illustration */}
+          {/* Left Column: Editorial Heading + Contact */}
           <div className="lg:col-span-5 lg:sticky lg:top-10 lg:self-start flex flex-col gap-8 sm:gap-10 lg:pt-2">
             <div>
               <span className="inline-block font-sans text-xs sm:text-[13px] font-semibold tracking-[0.2em] uppercase text-black">
@@ -332,26 +430,6 @@ export default function ReferenceForm() {
                 <br />
                 form, together.
               </h2>
-
-              <p className="mt-4 font-sans text-sm leading-relaxed text-[#4E4741] max-w-sm">
-                Enter your details and the referred customer&apos;s information.
-                Need help? Write to{" "}
-                <a
-                  href="mailto:enquiry@jhamtani.com"
-                  className="text-[#161514] underline decoration-[#C87D5C] underline-offset-4 hover:text-[#9A7A5A] transition-colors"
-                >
-                  enquiry@jhamtani.com
-                </a>
-              </p>
-            </div>
-
-            {/* Handshake Vintage Ink Illustration */}
-            <div className="pt-16 sm:pt-20 lg:pt-24">
-              <img
-                src="/assets/reference-form/handshake.webp"
-                alt="Jhamtani Customer Referral Handshake"
-                className="w-full max-w-[380px] h-auto object-contain select-none"
-              />
             </div>
           </div>
 
@@ -535,25 +613,15 @@ export default function ReferenceForm() {
                       <label htmlFor="preferredCity" className={LABEL_CLASS}>
                         Preferred City <span className="text-[#C86E4E]">*</span>
                       </label>
-                      <div className="relative">
-                        <select
-                          id="preferredCity"
-                          value={formData.preferredCity}
-                          onChange={(e) =>
-                            handleFieldChange("preferredCity", e.target.value)
-                          }
-                          onBlur={() => handleFieldBlur("preferredCity")}
-                          className={`${FIELD_CLASS} appearance-none pr-8 cursor-pointer ${errors.preferredCity ? ERROR_BORDER_CLASS : ""}`}
-                          required
-                        >
-                          {CITY_OPTIONS.map((city) => (
-                            <option key={city} value={city}>
-                              {city}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown className="w-4 h-4 text-[#5E544C] absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      </div>
+                      <CustomSelect
+                        id="preferredCity"
+                        value={formData.preferredCity}
+                        options={CITY_OPTIONS}
+                        placeholder="Select city"
+                        hasError={Boolean(errors.preferredCity)}
+                        onChange={(val) => handleFieldChange("preferredCity", val)}
+                        onBlur={() => handleFieldBlur("preferredCity")}
+                      />
                       {errors.preferredCity && (
                         <p className="mt-1 text-xs text-red-600">
                           {errors.preferredCity}
@@ -594,32 +662,17 @@ export default function ReferenceForm() {
                         Interested Project{" "}
                         <span className="text-[#C86E4E]">*</span>
                       </label>
-                      <div className="relative">
-                        <select
-                          id="interestedProject"
-                          value={formData.interestedProject}
-                          onChange={(e) =>
-                            handleFieldChange("interestedProject", e.target.value)
-                          }
-                          onBlur={() => handleFieldBlur("interestedProject")}
-                          className={`${FIELD_CLASS} appearance-none pr-8 cursor-pointer ${
-                            !formData.interestedProject ? "text-[#94887E]" : ""
-                          } ${errors.interestedProject ? ERROR_BORDER_CLASS : ""}`}
-                          required
-                        >
-                          <option value="">Select a project</option>
-                          {PROJECT_OPTIONS.map((project) => (
-                            <option
-                              key={project}
-                              value={project}
-                              className="text-[#161514]"
-                            >
-                              {project}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown className="w-4 h-4 text-[#5E544C] absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      </div>
+                      <CustomSelect
+                        id="interestedProject"
+                        value={formData.interestedProject}
+                        options={PROJECT_OPTIONS}
+                        placeholder="Select a project"
+                        hasError={Boolean(errors.interestedProject)}
+                        onChange={(val) =>
+                          handleFieldChange("interestedProject", val)
+                        }
+                        onBlur={() => handleFieldBlur("interestedProject")}
+                      />
                       {errors.interestedProject && (
                         <p className="mt-1 text-xs text-red-600">
                           {errors.interestedProject}
@@ -631,30 +684,13 @@ export default function ReferenceForm() {
                       <label htmlFor="preferredConfig" className={LABEL_CLASS}>
                         Preferred Configuration
                       </label>
-                      <div className="relative">
-                        <select
-                          id="preferredConfig"
-                          value={formData.preferredConfig}
-                          onChange={(e) =>
-                            handleFieldChange("preferredConfig", e.target.value)
-                          }
-                          className={`${FIELD_CLASS} appearance-none pr-8 cursor-pointer ${
-                            !formData.preferredConfig ? "text-[#94887E]" : ""
-                          }`}
-                        >
-                          <option value="">Select configuration</option>
-                          {CONFIG_OPTIONS.map((config) => (
-                            <option
-                              key={config}
-                              value={config}
-                              className="text-[#161514]"
-                            >
-                              {config}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown className="w-4 h-4 text-[#5E544C] absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      </div>
+                      <CustomSelect
+                        id="preferredConfig"
+                        value={formData.preferredConfig}
+                        options={CONFIG_OPTIONS}
+                        placeholder="Select configuration"
+                        onChange={(val) => handleFieldChange("preferredConfig", val)}
+                      />
                     </div>
                   </div>
 
@@ -662,30 +698,15 @@ export default function ReferenceForm() {
                     <label htmlFor="approximateBudget" className={LABEL_CLASS}>
                       Approximate Budget
                     </label>
-                    <div className="relative">
-                      <select
-                        id="approximateBudget"
-                        value={formData.approximateBudget}
-                        onChange={(e) =>
-                          handleFieldChange("approximateBudget", e.target.value)
-                        }
-                        className={`${FIELD_CLASS} appearance-none pr-8 cursor-pointer ${
-                          !formData.approximateBudget ? "text-[#94887E]" : ""
-                        }`}
-                      >
-                        <option value="">Select approximate budget</option>
-                        {BUDGET_OPTIONS.map((budget) => (
-                          <option
-                            key={budget}
-                            value={budget}
-                            className="text-[#161514]"
-                          >
-                            {budget}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="w-4 h-4 text-[#5E544C] absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    </div>
+                    <CustomSelect
+                      id="approximateBudget"
+                      value={formData.approximateBudget}
+                      options={BUDGET_OPTIONS}
+                      placeholder="Select approximate budget"
+                      onChange={(val) =>
+                        handleFieldChange("approximateBudget", val)
+                      }
+                    />
                   </div>
                 </div>
 
@@ -702,13 +723,12 @@ export default function ReferenceForm() {
                     />
                     <span
                       aria-hidden="true"
-                      className={`mt-0.5 w-3.5 h-3.5 rounded-[2px] flex items-center justify-center border transition-colors shrink-0 ${
-                        formData.consent
-                          ? "bg-[#161514] border-[#161514] text-white"
-                          : errors.consent
-                            ? "bg-transparent border-red-600"
-                            : "bg-transparent border-[#9E9389]"
-                      }`}
+                      className={`mt-0.5 w-3.5 h-3.5 rounded-[2px] flex items-center justify-center border transition-colors shrink-0 ${formData.consent
+                        ? "bg-[#161514] border-[#161514] text-white"
+                        : errors.consent
+                          ? "bg-transparent border-red-600"
+                          : "bg-transparent border-[#9E9389]"
+                        }`}
                     >
                       {formData.consent && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                     </span>
