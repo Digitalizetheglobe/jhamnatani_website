@@ -80,8 +80,21 @@ export async function POST(req: Request) {
     const toEmail = ALLOWED_RECIPIENTS.has(requestedTo)
       ? requestedTo
       : process.env.TO_EMAIL || ENQUIRY_INBOX;
-    const fromEmail = process.env.FROM_EMAIL || `"Jhamtani Website" <${user}>`;
+    const rawFrom = process.env.FROM_EMAIL || `"Jhamtani Website" <${user}>`;
     const isCareerMail = toEmail === CAREERS_INBOX;
+    const addressMatch = rawFrom.match(/<([^>]+)>/);
+    const fromAddress = (addressMatch ? addressMatch[1] : rawFrom).trim() || user;
+
+    const sanitizeHeader = (value: string) => value.replace(/[\r\n]+/g, " ").trim();
+    const safeName = customerName !== "Not provided" ? sanitizeHeader(customerName) : "";
+    const safeEmail = customerEmail !== "Not provided" ? sanitizeHeader(customerEmail) : "";
+    const careerDisplayName =
+      safeName && safeEmail
+        ? `${safeName} (${safeEmail})`
+        : safeName || safeEmail || "Jhamtani Careers";
+    const mailFrom = isCareerMail
+      ? { name: careerDisplayName, address: fromAddress }
+      : rawFrom;
 
     const createTransporter = (h: string, p: number, sec: boolean) =>
       nodemailer.createTransport({
@@ -160,7 +173,7 @@ export async function POST(req: Request) {
       : `New Lead [${formTitle}]: ${customerName}`;
 
     const mailOptions = {
-      from: fromEmail,
+      from: mailFrom,
       to: toEmail,
       replyTo: customerEmail !== "Not provided" ? customerEmail : undefined,
       subject: mailSubject,

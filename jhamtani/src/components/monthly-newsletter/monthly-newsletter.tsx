@@ -307,7 +307,10 @@ export function BookFlipReaderModal({
         "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
       try {
-        const loadingTask = pdfjsLib.getDocument(edition.pdfUrl);
+        const pdfSource = edition.pdfUrl.startsWith("http")
+          ? { url: edition.pdfUrl, disableRange: true, disableStream: true }
+          : edition.pdfUrl;
+        const loadingTask = pdfjsLib.getDocument(pdfSource);
         const pdf = await loadingTask.promise;
         if (!isMounted) return;
 
@@ -790,8 +793,22 @@ export default function MonthlyNewsletterComponent({ limit = 5 }: { limit?: numb
         };
       });
 
-      // Keep existing static newsletters intact, append CMS items
-      setEditions([...newslettersData, ...formattedCmsItems]);
+      const cmsKeys = new Set<string>();
+      for (const item of formattedCmsItems) {
+        cmsKeys.add(item.id);
+        if (item.month && item.year) {
+          cmsKeys.add(`${item.month.trim().toLowerCase()}-${item.year}`);
+        }
+      }
+
+      const remainingStatic = newslettersData.filter(
+        (item) =>
+          !cmsKeys.has(item.id) &&
+          !cmsKeys.has(`${item.month.trim().toLowerCase()}-${item.year}`)
+      );
+
+      // Show CMS newsletters first (within the displayed limit), followed by non-duplicate static items
+      setEditions([...formattedCmsItems, ...remainingStatic]);
     }
 
     loadCmsNewsletters();

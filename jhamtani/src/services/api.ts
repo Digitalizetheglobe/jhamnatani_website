@@ -228,9 +228,6 @@ export async function getCmsBrochures(limit = 100): Promise<CmsBrochureItem[]> {
   try {
     const response = await safeFetch(`${CMS_BASE_URL}/api/brochures?limit=${limit}`, {
       method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
       cache: "no-store",
     });
 
@@ -252,9 +249,6 @@ export async function getCmsProjectLocations(): Promise<CmsProjectLocationItem[]
   try {
     const response = await safeFetch(`${CMS_LOCATION_BASE_URL}/api/project-locations`, {
       method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
       cache: "no-store",
     });
 
@@ -285,9 +279,6 @@ export async function getCmsMahaReras(): Promise<CmsMahaReraItem[]> {
   try {
     const response = await safeFetch(`${CMS_LOCATION_BASE_URL}/api/mahareras`, {
       method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
       cache: "no-store",
     });
 
@@ -316,9 +307,6 @@ export async function getCmsSiteUpdates(limit = 100): Promise<CmsSiteUpdateItem[
   try {
     const response = await safeFetch(`${CMS_BASE_URL}/api/site-updates?limit=${limit}`, {
       method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
       cache: "no-store",
     });
 
@@ -340,9 +328,6 @@ export async function getCmsMediaPublications(limit = 100): Promise<CmsMediaArti
   try {
     const response = await safeFetch(`${CMS_BASE_URL}/api/media-publications?limit=${limit}`, {
       method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
       cache: "no-store",
     });
 
@@ -362,11 +347,9 @@ export async function getCmsMediaPublications(limit = 100): Promise<CmsMediaArti
  */
 export async function getCmsNewsletters(limit = 100): Promise<CmsNewsletterItem[]> {
   try {
+    // Omit Content-Type on GET so the browser sends a simple CORS request without OPTIONS preflight
     const response = await safeFetch(`${CMS_BASE_URL}/api/newsletters?limit=${limit}`, {
       method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
       cache: "no-store",
     });
 
@@ -810,9 +793,6 @@ export async function getCmsCareerJobs(): Promise<CmsCareerJobItem[]> {
   try {
     const response = await safeFetch(`${CMS_LOCATION_BASE_URL}/api/career-jobs`, {
       method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
       cache: "no-store",
     });
 
