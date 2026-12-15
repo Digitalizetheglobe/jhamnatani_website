@@ -101,7 +101,17 @@ export async function getAllNewsletters(): Promise<NewsletterEdition[]> {
     merged.push(item);
   }
 
-  return merged.sort((a, b) => getEditionSortKey(b) - getEditionSortKey(a));
+  const sorted = merged.sort((a, b) => getEditionSortKey(b) - getEditionSortKey(a));
+
+  return sorted.map((item, index) => {
+    if (index === 0) {
+      return { ...item, badge: item.badge || "Latest Edition" };
+    }
+    if (item.badge?.trim().toLowerCase() === "latest edition") {
+      return { ...item, badge: undefined };
+    }
+    return item;
+  });
 }
 
 export interface NewsletterEdition {
@@ -843,46 +853,7 @@ export default function MonthlyNewsletterComponent({ limit = 5 }: { limit?: numb
     async function loadCmsNewsletters() {
       const mergedEditions = await getAllNewsletters();
       if (!isMounted) return;
-<<<<<<< HEAD
-
-      const activeCmsItems = cmsItems.filter((item) => item.isActive !== false);
-
-      const formattedCmsItems: NewsletterEdition[] = activeCmsItems.map((item, index) => {
-        const pdfUrl = getCmsMediaUrl(item.pdfDocument, CMS_BASE_URL);
-        const coverImg = item.coverImage ? getCmsMediaUrl(item.coverImage, CMS_BASE_URL) : undefined;
-
-        return {
-          id: item.id || item._id || `cms-newsletter-${index}`,
-          title: item.title || `Monthly Buzz ${item.month} ${item.year}`,
-          month: item.month,
-          year: item.year || 2026,
-          badge: item.badge,
-          tagline: item.tagline || "",
-          pdfUrl: pdfUrl,
-          coverImage: coverImg,
-          date: item.date || `${item.month} ${item.year}`,
-        };
-      });
-
-      const cmsKeys = new Set<string>();
-      for (const item of formattedCmsItems) {
-        cmsKeys.add(item.id);
-        if (item.month && item.year) {
-          cmsKeys.add(`${item.month.trim().toLowerCase()}-${item.year}`);
-        }
-      }
-
-      const remainingStatic = newslettersData.filter(
-        (item) =>
-          !cmsKeys.has(item.id) &&
-          !cmsKeys.has(`${item.month.trim().toLowerCase()}-${item.year}`)
-      );
-
-      // Show CMS newsletters first (within the displayed limit), followed by non-duplicate static items
-      setEditions([...formattedCmsItems, ...remainingStatic]);
-=======
       setEditions(mergedEditions);
->>>>>>> 4daddca26d167d996c5ca632db73ede9ece37bea
     }
 
     loadCmsNewsletters();
