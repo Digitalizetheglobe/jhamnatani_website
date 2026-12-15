@@ -8,6 +8,7 @@ import {
   BookFlipReaderModal,
   NewsletterEdition,
   newslettersData,
+  getAllNewsletters,
 } from "@/components/monthly-newsletter/monthly-newsletter";
 
 const PDFJS_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
@@ -47,10 +48,12 @@ function PdfCoverPreview({
   pdfUrl,
   date,
   title,
+  compact = false,
 }: {
   pdfUrl: string;
   date: string;
   title: string;
+  compact?: boolean;
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [rendered, setRendered] = useState(false);
@@ -58,6 +61,7 @@ function PdfCoverPreview({
   useEffect(() => {
     let cancelled = false;
     let renderTask: any = null;
+    setRendered(false);
 
     const renderFirstPage = async () => {
       try {
@@ -68,7 +72,7 @@ function PdfCoverPreview({
         const page = await pdf.getPage(1);
         if (cancelled || !canvasRef.current) return;
 
-        const viewport = page.getViewport({ scale: 1.5 });
+        const viewport = page.getViewport({ scale: compact ? 0.6 : 1.5 });
         const canvas = canvasRef.current;
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
@@ -96,19 +100,35 @@ function PdfCoverPreview({
         }
       }
     };
-  }, [pdfUrl]);
+  }, [pdfUrl, compact]);
 
   return (
     <>
       {!rendered && (
-        <div className="absolute inset-0 bg-gradient-to-br from-[#FAF5F0] via-[#F2E9E1] to-[#E6D6C8] flex flex-col items-center justify-center p-6 text-center select-none">
-          <span className="text-[11px] uppercase tracking-[0.28em] text-[#a0725b] font-semibold">
-            Jhamtani • JTribe
+        <div
+          className={`absolute inset-0 bg-gradient-to-br from-[#FAF5F0] via-[#F2E9E1] to-[#E6D6C8] flex flex-col items-center justify-center text-center select-none ${
+            compact ? "p-2" : "p-6"
+          }`}
+        >
+          <span
+            className={`uppercase text-[#a0725b] font-semibold ${
+              compact ? "text-[7px] tracking-[0.15em]" : "text-[11px] tracking-[0.28em]"
+            }`}
+          >
+            Jhamtani &bull; JTribe
           </span>
-          <h4 className="mt-2 font-serif text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">
+          <h4
+            className={`font-serif font-bold tracking-tight text-zinc-900 ${
+              compact ? "mt-0.5 text-xs leading-tight" : "mt-2 text-3xl sm:text-4xl"
+            }`}
+          >
             MONTHLY BUZZ
           </h4>
-          <p className="mt-1 text-xs sm:text-sm uppercase tracking-[0.22em] text-zinc-600 font-medium">
+          <p
+            className={`uppercase text-zinc-600 font-medium ${
+              compact ? "mt-0.5 text-[7px] tracking-[0.12em]" : "mt-1 text-xs sm:text-sm tracking-[0.22em]"
+            }`}
+          >
             {date}
           </p>
         </div>
@@ -116,9 +136,9 @@ function PdfCoverPreview({
       <canvas
         ref={canvasRef}
         aria-label={title}
-        className={`w-full h-full object-cover object-top transition-all duration-700 ease-out group-hover:scale-103 ${
-          rendered ? "opacity-100" : "opacity-0"
-        }`}
+        className={`w-full h-full object-cover object-top transition-all duration-700 ease-out ${
+          compact ? "group-hover:scale-108" : "group-hover:scale-103"
+        } ${rendered ? "opacity-100" : "opacity-0"}`}
       />
     </>
   );
@@ -126,33 +146,29 @@ function PdfCoverPreview({
 
 export default function Contact() {
   const [selectedEdition, setSelectedEdition] = useState<NewsletterEdition | null>(null);
+  const [editions, setEditions] = useState<NewsletterEdition[]>(newslettersData);
 
-  // Featured Edition (October 2026 - Latest on site)
-  const featuredEdition: NewsletterEdition =
-    newslettersData.find((n) => n.id === "october-2026") || newslettersData[0];
+  useEffect(() => {
+    let isMounted = true;
 
-  // Right 4 Recent Editions (September, August, July, June 2026)
-  const recentEditions: {
-    edition: NewsletterEdition;
-    img: string;
-  }[] = [
-    {
-      edition: newslettersData.find((n) => n.id === "september-2026") || newslettersData[1],
-      img: "/assets/newsletter/covers/september-2026.webp",
-    },
-    {
-      edition: newslettersData.find((n) => n.id === "august-2026") || newslettersData[2],
-      img: "/assets/newsletter/covers/august-2026.webp",
-    },
-    {
-      edition: newslettersData.find((n) => n.id === "july-2026") || newslettersData[3],
-      img: "/assets/newsletter/covers/july-2026.webp",
-    },
-    {
-      edition: newslettersData.find((n) => n.id === "june-2026") || newslettersData[4],
-      img: "/assets/newsletter/covers/june-2026.webp",
-    },
-  ];
+    async function loadNewsletters() {
+      const merged = await getAllNewsletters();
+      if (!isMounted || merged.length === 0) return;
+      setEditions(merged);
+    }
+
+    loadNewsletters();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  // Featured Edition (Latest from CMS / site)
+  const featuredEdition: NewsletterEdition = editions[0] || newslettersData[0];
+
+  // Right 4 Recent Editions immediately following the featured latest edition
+  const recentEditions: NewsletterEdition[] = editions.slice(1, 5);
 
   return (
     <div id="contact" className="w-full flex flex-col bg-white">
@@ -230,7 +246,7 @@ export default function Contact() {
 
             {/* Right Feed Newsletter Cards (5/12 cols) */}
             <div className="lg:col-span-5 flex flex-col space-y-4">
-              {recentEditions.map(({ edition, img }, idx) => (
+              {recentEditions.map((edition, idx) => (
                 <motion.div
                   key={edition.id || idx}
                   initial={{ opacity: 0, x: 30 }}
@@ -246,12 +262,21 @@ export default function Contact() {
                     <div className="flex items-center space-x-4 w-full">
                       {/* Real Newsletter Cover Thumbnail */}
                       <div className="relative w-[110px] h-[80px] rounded-[16px] overflow-hidden flex-shrink-0 bg-zinc-950 select-none shadow-sm border border-zinc-100">
-                        <Image
-                          src={img}
-                          alt={edition.title}
-                          fill
-                          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-108"
-                        />
+                        {edition.coverImage ? (
+                          <Image
+                            src={edition.coverImage}
+                            alt={edition.title}
+                            fill
+                            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-108"
+                          />
+                        ) : (
+                          <PdfCoverPreview
+                            pdfUrl={edition.pdfUrl}
+                            date={edition.date}
+                            title={edition.title}
+                            compact
+                          />
+                        )}
                       </div>
 
                       {/* Text Description */}

@@ -11,6 +11,28 @@
   --color-charcoal: #0C0C0C;
   --color-luxury-card: #121212;
   --color-luxury-border: rgba(197, 168, 128, 0.15);
+
+  /* ACE Crossroads Landing Page tokens */
+  --color-copper: #a0725b;
+  --color-copper-dark: #8a5f4a;
+  --color-sand: #c1af86;
+  --color-ink: #191f26;
+  --color-ink-2: #181f27;
+  --color-ink-deep: #14171c;
+  --color-navy: #111622;
+  --color-cream: #faf5f0;
+  --color-stone: #eeebe7;
+  --color-linen: #f5f3ef;
+  --color-muted: #5b584c;
+  --color-line: #c5a88026;
+
+  --ease-luxe: cubic-bezier(0.76, 0, 0.24, 1);
+  --animate-kenburns: kenburns 9s ease-out forwards;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-scroll-dot: scrolldot 2s ease-in-out infinite;
+  --animate-fade-in: fadein 0.4s ease-out;
+  --animate-pop-in: popin 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-progress: progress 6s linear forwards;
 }
 
 @utility backdrop-blur-luxury {
@@ -61,4 +83,40 @@ html, body {
     opacity: 1;
     transform: translateX(-50%) translateY(12px);
   }
+}
+
+@keyframes kenburns {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes scrolldot {
+  0% { transform: translateY(0); opacity: 1; }
+  80% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+@keyframes fadein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes popin {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lineup {
+  from { transform: translateY(105%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes nodefloat {
+  0% { transform: translate3d(0, 0, 0); }
+  33% { transform: translate3d(9px, -11px, 0); }
+  66% { transform: translate3d(-8px, -4px, 0); }
+  100% { transform: translate3d(5px, 9px, 0); }
 }

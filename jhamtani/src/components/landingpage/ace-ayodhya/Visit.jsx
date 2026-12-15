@@ -29,6 +29,7 @@ export default function Visit({ interest, setInterest }) {
     const phone = String(f.get("phone") || "").replace(/\D/g, "");
     const email = String(f.get("email") || "").trim();
     const selectedConfig = String(f.get("config") || "").trim();
+    const website = String(f.get("website") || "");
     const config = (selectedConfig || interest || "Private Site Visit").trim();
 
     if (!name) return setNote("Please enter your name");
@@ -48,6 +49,8 @@ export default function Visit({ interest, setInterest }) {
       phone,
       email,
       config,
+      message: `${config} - Ace Ayodhya Landing Page - Visit Form`,
+      website,
       sourceDescription: "Ace Ayodhya Landing Page - Visit Form",
     });
     setSubmitting(false);
@@ -137,6 +140,14 @@ export default function Visit({ interest, setInterest }) {
         <div className="luxury-consult-right">
           <div className="luxury-consult-card">
             <form onSubmit={send} className="consult-form-inner" noValidate>
+              {/* Honeypot: leave hidden and empty. */}
+              <input
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                style={{ display: "none" }}
+                defaultValue=""
+              />
               {/* 2-Column Inputs Grid */}
               <div className="consult-fields-grid">
                 {/* Full Name */}
