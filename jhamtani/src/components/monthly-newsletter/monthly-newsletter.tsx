@@ -34,6 +34,76 @@ import {
   CMS_BASE_URL,
 } from "@/services/api";
 
+const MONTH_INDEX: Record<string, number> = {
+  january: 0,
+  february: 1,
+  march: 2,
+  april: 3,
+  may: 4,
+  june: 5,
+  july: 6,
+  august: 7,
+  september: 8,
+  october: 9,
+  november: 10,
+  december: 11,
+};
+
+function getEditionSortKey(edition: Pick<NewsletterEdition, "month" | "year">): number {
+  const m = MONTH_INDEX[String(edition.month || "").trim().toLowerCase()] ?? 0;
+  const y = Number(edition.year) || 0;
+  return y * 12 + m;
+}
+
+function normalizeCmsUrl(url: string): string {
+  return url.replace(/ /g, "%20");
+}
+
+/**
+ * Fetches active newsletters from CMS (`https://api.jhamtani.com/api/newsletters`),
+ * merges them with static fallback editions (CMS takes priority per month/year),
+ * and returns them sorted newest-first.
+ */
+export async function getAllNewsletters(): Promise<NewsletterEdition[]> {
+  const cmsItems = await getCmsNewsletters(100);
+  const activeCmsItems = cmsItems.filter((item) => item.isActive !== false);
+
+  const formattedCmsItems: NewsletterEdition[] = activeCmsItems.map((item, index) => {
+    const month = item.month || "";
+    const year = Number(item.year) || 2026;
+    const pdfUrl = normalizeCmsUrl(getCmsMediaUrl(item.pdfDocument, CMS_BASE_URL));
+    const coverImg = item.coverImage
+      ? normalizeCmsUrl(getCmsMediaUrl(item.coverImage, CMS_BASE_URL))
+      : undefined;
+
+    return {
+      id: item.id || item._id || `cms-newsletter-${index}`,
+      title: item.title || `Monthly Buzz ${month} ${year}`.trim(),
+      month,
+      year,
+      badge: item.badge || undefined,
+      tagline:
+        item.tagline ||
+        `${month} ${year} — Project Updates, Milestones & Jhamtani Community Highlights`.trim(),
+      pdfUrl,
+      coverImage: coverImg,
+      date: item.date || `${month} ${year}`.trim(),
+    };
+  });
+
+  const seenMonthYear = new Set<string>();
+  const merged: NewsletterEdition[] = [];
+
+  for (const item of [...formattedCmsItems, ...newslettersData]) {
+    const key = `${String(item.month || "").trim().toLowerCase()}-${item.year}`;
+    if (seenMonthYear.has(key)) continue;
+    seenMonthYear.add(key);
+    merged.push(item);
+  }
+
+  return merged.sort((a, b) => getEditionSortKey(b) - getEditionSortKey(a));
+}
+
 export interface NewsletterEdition {
   id: string;
   title: string;
@@ -768,30 +838,9 @@ export default function MonthlyNewsletterComponent({ limit = 5 }: { limit?: numb
     let isMounted = true;
 
     async function loadCmsNewsletters() {
-      const cmsItems = await getCmsNewsletters(100);
+      const mergedEditions = await getAllNewsletters();
       if (!isMounted) return;
-
-      const activeCmsItems = cmsItems.filter((item) => item.isActive !== false);
-
-      const formattedCmsItems: NewsletterEdition[] = activeCmsItems.map((item, index) => {
-        const pdfUrl = getCmsMediaUrl(item.pdfDocument, CMS_BASE_URL);
-        const coverImg = item.coverImage ? getCmsMediaUrl(item.coverImage, CMS_BASE_URL) : undefined;
-
-        return {
-          id: item.id || item._id || `cms-newsletter-${index}`,
-          title: item.title || `Monthly Buzz ${item.month} ${item.year}`,
-          month: item.month,
-          year: item.year || 2026,
-          badge: item.badge,
-          tagline: item.tagline || "",
-          pdfUrl: pdfUrl,
-          coverImage: coverImg,
-          date: item.date || `${item.month} ${item.year}`,
-        };
-      });
-
-      // Keep existing static newsletters intact, append CMS items
-      setEditions([...newslettersData, ...formattedCmsItems]);
+      setEditions(mergedEditions);
     }
 
     loadCmsNewsletters();
