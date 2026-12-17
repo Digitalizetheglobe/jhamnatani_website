@@ -448,6 +448,7 @@ export default function FloatingWidgets() {
                           <option value="ACE Aster" className="text-white">ACE Aster (Ravet)</option>
                           <option value="Jhamtani Elevate" className="text-white">Jhamtani Elevate (Mundhwa)</option>
                           <option value="Jhamtani SpaceBiz" className="text-white">Jhamtani SpaceBiz (Baner)</option>
+                          <option value="Gateway To Europe" className="text-white">Gateway To Europe</option>
                           <option value="Vision Ace Commercial Phase I" className="text-white">Vision Ace Commercial Phase I</option>
                         </select>
                         {errors.project && (

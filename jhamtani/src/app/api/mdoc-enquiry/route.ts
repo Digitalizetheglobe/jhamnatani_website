@@ -29,6 +29,9 @@ const PROJECT_API_KEYS: Record<string, string> = {
   "ace villas": "b45c2c35-ef90-43a8-940f-e0f6ac0b4232",
   "villas": "b45c2c35-ef90-43a8-940f-e0f6ac0b4232",
 
+  // Gateway To Europe
+  "gateway to europe": "4e3f11ee-5c0e-4ffc-a62d-a3ed84300a6e",
+
   // Jhamtani BizCore
   "jhamtani bizcore": "f9746457-0201-4c9b-8acb-5bec834ed844",
   "bizcore": "f9746457-0201-4c9b-8acb-5bec834ed844",
@@ -116,17 +119,161 @@ function mapPreference(config: string): string {
   return "";
 }
 
+const MDOC_ALLOWED_SOURCES: Record<string, string[]> = {
+  Digitals: [
+    "Magic Bricks",
+    "Website",
+    "Youtube",
+    "Google",
+    "FB Audience Network",
+    "Google Ad",
+    "Revigrom Digital",
+    "Bizcore UAE campaign",
+    "Linkedin",
+    "Pinaka",
+    "WhatsApp",
+    "Instagram",
+    "Facebook",
+    "NRI Leads",
+    "FB Messenger",
+  ],
+  "Referral Program": [
+    "Mhada",
+    "Jhamtani Management",
+    "DIrector",
+    "Nandan Management",
+    "Vendor",
+    "Branding",
+    "Existing Customer",
+    "Staff",
+    "Referral",
+    "REFERRAL",
+  ],
+  Website: ["Website"],
+};
+
+const MDOC_BUDGETS = new Set([
+  "90 Lakh - 1 Cr",
+  "1 Cr - 1.10 Cr",
+  "3 Cr - 4 Cr",
+  "91 Lakh - 95 Lakh",
+  "1.40 Cr - 1.50 Cr",
+  "1.91 Cr - 2.20 Cr",
+  "1.10 Cr - 1.30 Cr",
+  "8 Cr - 9 Cr",
+  "6 Cr - 7 Cr",
+  "56 Lakh - 60 Lakh",
+  "10 Cr",
+  "81 Lakh - 85 Lakh",
+  "1.05 Cr - 1.10 Cr",
+  "2.50 Cr - 3 Cr",
+  "41 Lakh - 45 Lakh",
+  "71 Lakh - 75 Lakh",
+  "1.31 Cr - 1.60 Cr",
+  "31 Lakh - 35 Lakh",
+  "7 Cr - 8 Cr",
+  "95 Lakh - 1.04 Cr",
+  "86 Lakh- 90 Lakh",
+  "2.20 Cr - 2.50 Cr",
+  "1.05 Cr - 1.15 Cr",
+  "36 Lakh - 40 Lakh",
+  "76 Lakh - 80 Lakh",
+  "40 Lakh - 55 Lakh",
+  "1.30 Cr - 1.40 Cr",
+  "1.50 Cr - 1.60 Cr",
+  "35 Lakh - 40 Lakh",
+  "61 Lakh - 65 Lakh",
+  "1.20 Cr - 1.30 Cr",
+  "5 Cr - 6 Cr",
+  "1.50 Cr - 2 Cr",
+  "1.10 Cr - 1.20 Cr",
+  "9 Cr - 10 Cr",
+  "4 Cr - 5 Cr",
+  "2.90 Cr - 3.30 Cr",
+  "1.61 Cr - 1.75 Cr",
+  "66 Lakh - 70 Lakh",
+  "26 Lakh - 30 Lakh",
+  "46 Lakh -50 Lakh",
+]);
+
+function resolveSourcePair(
+  rawSource: unknown,
+  rawDetail: unknown
+): { source: string; sourceDetail: string } {
+  const sourceInput = String(rawSource || "").trim();
+  const detailInput = String(rawDetail || "").trim();
+
+  if (sourceInput && MDOC_ALLOWED_SOURCES[sourceInput]) {
+    const allowedDetails = MDOC_ALLOWED_SOURCES[sourceInput];
+    const matchedDetail = allowedDetails.find(
+      (d) => d.toLowerCase() === detailInput.toLowerCase()
+    );
+    return {
+      source: sourceInput,
+      sourceDetail: matchedDetail || allowedDetails[0],
+    };
+  }
+
+  return { source: "Digitals", sourceDetail: "Website" };
+}
+
+function mapBudget(budgetInput: string): string {
+  const value = budgetInput.trim();
+  if (!value) return "";
+  if (MDOC_BUDGETS.has(value)) return value;
+
+  const map: Record<string, string> = {
+    "Below ₹75 Lacs": "71 Lakh - 75 Lakh",
+    "₹75 Lacs – ₹1 Cr": "90 Lakh - 1 Cr",
+    "₹1 Cr – ₹1.5 Cr": "1.10 Cr - 1.30 Cr",
+    "₹1.5 Cr – ₹2.5 Cr": "1.50 Cr - 2 Cr",
+    "₹2.5 Cr – ₹4 Cr": "2.50 Cr - 3 Cr",
+    "₹4 Cr – ₹6 Cr": "4 Cr - 5 Cr",
+    "₹6 Cr – ₹8 Cr": "6 Cr - 7 Cr",
+    "₹8 Cr – ₹10 Cr": "8 Cr - 9 Cr",
+    "₹10 Cr – ₹12 Cr": "10 Cr",
+    "₹12 Cr – ₹15 Cr": "10 Cr",
+  };
+  return map[value] || "";
+}
+
 function splitName(fullName: string) {
   const cleaned = fullName.replace(/[^A-Za-z\s]/g, " ").replace(/\s+/g, " ").trim();
   const parts = cleaned.split(" ").filter(Boolean);
   return {
     firstName: (parts[0] || "").slice(0, 50),
+    middleName:
+      parts.length > 2 ? parts.slice(1, -1).join(" ").slice(0, 50) : "",
     lastName: parts.length > 1 ? parts[parts.length - 1].slice(0, 50) : "",
   };
 }
 
 function enquiryDate() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+}
+
+async function sendToMdoc(fields: Record<string, string>) {
+  const response = await fetch(MDOC_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams(fields).toString(),
+  });
+
+  const text = await response.text();
+  let parsed: { code?: number; status?: string; message?: string; id?: string | number } | null =
+    null;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    parsed = null;
+  }
+
+  const code = Number(parsed?.code ?? response.status);
+  const statusText = String(parsed?.status || "");
+  const ok = code === 200 || statusText.toLowerCase() === "success";
+  const duplicate = /already exists/i.test(statusText);
+
+  return { response, text, parsed, code, statusText, ok, duplicate };
 }
 
 export async function POST(req: Request) {
@@ -142,12 +289,19 @@ export async function POST(req: Request) {
       );
     }
 
-    const { firstName, lastName } = splitName(String(body.name || ""));
+    const { firstName, middleName, lastName } = splitName(String(body.name || ""));
     const mobile = String(body.phone || "").replace(/\D/g, "").slice(-10);
     const email = String(body.email || "").trim();
     const preferencesInput = String(body.preferences || "").trim();
     const preferences = mapPreference(preferencesInput);
+    const budgetInput = String(body.budget || "").trim();
+    const budget = mapBudget(budgetInput);
+    const preferredLocation = String(body.preferredLocation || "").trim().slice(0, 100);
+    const city = String(body.city || "").trim().slice(0, 50);
+    const country = String(body.country || "").trim().slice(0, 50);
+    const sourceDescription = String(body.sourceDescription || "").trim().slice(0, 255);
     const message = String(body.message || "").trim();
+    const { source, sourceDetail } = resolveSourcePair(body.source, body.sourceDetail);
 
     if (!firstName || !/^[A-Za-z]+$/.test(firstName)) {
       return NextResponse.json(
@@ -172,6 +326,9 @@ export async function POST(req: Request) {
     if (preferencesInput && preferencesInput !== preferences) {
       remarkParts.push(`Configuration: ${preferencesInput}`);
     }
+    if (budgetInput && !budget) {
+      remarkParts.push(`Budget: ${budgetInput}`);
+    }
     if (message) remarkParts.push(message);
     const remark = remarkParts.join(" | ").slice(0, 500);
 
@@ -182,12 +339,18 @@ export async function POST(req: Request) {
       FirstName: firstName,
       MobileNo: mobile,
       Email: email,
-      Source: "Digitals",
-      SourceDetail: "Website",
+      Source: source,
+      SourceDetail: sourceDetail,
     };
 
+    if (middleName) fields.MiddleName = middleName;
     if (lastName) fields.LastName = lastName;
+    if (sourceDescription) fields.SourceDescription = sourceDescription;
     if (preferences) fields.Preferences = preferences;
+    if (budget) fields.Budget = budget;
+    if (preferredLocation) fields.PreferredLocation = preferredLocation;
+    if (city) fields.City = city;
+    if (country) fields.Country = country;
     if (remark) fields.Remark = remark;
 
     for (const field of UTM_FIELDS) {
@@ -197,45 +360,51 @@ export async function POST(req: Request) {
       }
     }
 
-    const response = await fetch(MDOC_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(fields).toString(),
-    });
+    let result = await sendToMdoc(fields);
 
-    const text = await response.text();
-    let parsed: { code?: number; status?: string; message?: string; id?: string | number } | null = null;
-    try {
-      parsed = JSON.parse(text);
-    } catch {
-      parsed = null;
+    // Retry with minimal required + remark fields if MDOC rejects optional lookup fields (non-401)
+    if (!result.ok && !result.duplicate && result.code !== 401) {
+      const minimalFields: Record<string, string> = {
+        DataFrom: "T",
+        ApiKey: apiKey,
+        EnquiryDate: enquiryDate(),
+        FirstName: firstName,
+        MobileNo: mobile,
+        Email: email,
+        Source: source,
+        SourceDetail: sourceDetail,
+      };
+      if (lastName) minimalFields.LastName = lastName;
+      if (sourceDescription) minimalFields.SourceDescription = sourceDescription;
+      if (remark) minimalFields.Remark = remark;
+
+      result = await sendToMdoc(minimalFields);
     }
 
-    const code = Number(parsed?.code ?? response.status);
-    const statusText = String(parsed?.status || "");
-    const ok = code === 200 || statusText.toLowerCase() === "success";
-
-    if (ok) {
-      return NextResponse.json({ success: true, data: parsed ?? { message: text } });
+    if (result.ok) {
+      return NextResponse.json({
+        success: true,
+        data: result.parsed ?? { message: result.text },
+      });
     }
 
     // MDOC puts the real reason in `status`. `message` is only the generic "failed...".
-    const duplicate = /already exists/i.test(statusText);
-    if (duplicate) {
-      const existingId = statusText.match(/\b(?:Enquiry|Lead) ID is:\s*(\d+)/i)?.[1];
+    if (result.duplicate) {
+      const existingId = result.statusText.match(/\b(?:Enquiry|Lead) ID is:\s*(\d+)/i)?.[1];
       return NextResponse.json({
         success: true,
         duplicate: true,
         id: existingId,
-        message: statusText,
+        message: result.statusText,
       });
     }
 
-    console.error("MDOC enquiry rejected:", text);
+    console.error("MDOC enquiry rejected:", result.text);
     return NextResponse.json(
       {
         success: false,
-        error: statusText || parsed?.message || text || "MDOC request failed",
+        error:
+          result.statusText || result.parsed?.message || result.text || "MDOC request failed",
       },
       { status: 502 }
     );

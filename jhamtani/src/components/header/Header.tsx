@@ -135,6 +135,7 @@ export default function Header() {
     pathname === "/shakti-edge";
 
   const isAceAyodhyaPage = pathname === "/ace-ayodhya";
+  const isProjectsPage = pathname === "/projects";
 
   return (
     <>
@@ -212,6 +213,18 @@ export default function Header() {
               >
                 <WaveText text="Our Associates" />
               </Link>
+              {isProjectsPage && (
+                <>
+                  <span className="text-white/20">|</span>
+                  <Link
+                    href="/Referral-form"
+                    onClick={() => handleLinkClick("/Referral-form")}
+                    className="rounded-md bg-[#9A7A5A] px-3.5 py-1.5 text-[13px] font-medium text-white transition-colors duration-300 hover:bg-[#826447] whitespace-nowrap"
+                  >
+                    CUSTOMER REFERRAL
+                  </Link>
+                </>
+              )}
               {isAceAyodhyaPage && (
                 <>
                   <span className="text-white/20">|</span>
@@ -366,7 +379,19 @@ export default function Header() {
                         </motion.div>
                       );
                     })}
-                    {isAceAyodhyaPage && (
+                    {isProjectsPage && (
+                <>
+                  <span className="text-white/20">|</span>
+                  <Link
+                    href="/Referral-form"
+                    onClick={() => handleLinkClick("/Referral-form")}
+                    className="rounded-md bg-[#9A7A5A] px-3.5 py-1.5 text-[13px] font-medium text-white transition-colors duration-300 hover:bg-[#826447] whitespace-nowrap"
+                  >
+                    CUSTOMER REFERRAL
+                  </Link>
+                </>
+              )}
+              {isAceAyodhyaPage && (
                       <motion.div
                         initial={{ opacity: 0, x: -30 }}
                         animate={{ opacity: 1, x: 0 }}

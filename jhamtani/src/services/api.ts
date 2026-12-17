@@ -463,6 +463,13 @@ export interface MdocEnquiryPayload {
   email: string;
   phone: string;
   preferences?: string;
+  budget?: string;
+  preferredLocation?: string;
+  city?: string;
+  country?: string;
+  source?: string;
+  sourceDetail?: string;
+  sourceDescription?: string;
   message?: string;
 }
 
@@ -470,9 +477,20 @@ const MDOC_UTM_FIELDS: Record<string, string> = {
   utm_source: "UtmCampaignSource",
   utm_campaign: "UtmCampaignName",
   utm_id: "UtmCampaignId",
+  utm_ad_id: "UtmCampaignAdId",
+  utm_adset_id: "UtmCampaignAdsetId",
   utm_medium: "UtmCampaignMedium",
   utm_content: "UtmCampaignContent",
   utm_term: "UtmCampaignTerm",
+  utm_country: "UtmCampaignCountry",
+  utm_state: "UtmCampaignState",
+  utm_city: "UtmCampaignCity",
+  utm_pincode: "UtmCampaignPincode",
+  utm_adgroup: "UtmAdGroup",
+  utm_project_id: "UtmProjectId",
+  utm_device: "UtmDevice",
+  utm_device_model: "UtmDeviceModel",
+  utm_extension_id: "UtmExtensionId",
 };
 
 function readUtmParams(): Record<string, string> {

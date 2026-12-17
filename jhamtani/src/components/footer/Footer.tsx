@@ -22,6 +22,7 @@ export default function Footer() {
     { label: "CAREERS", href: "/careers" },
     { label: "PRIVACY POLICY", href: "/privacypolicy" },
     { label: "CONTACT US", href: "/contact" },
+    { label: "REFER NOW", href: "/Referral-form" },
   ];
 
   const currentProjectsColumn1 = [

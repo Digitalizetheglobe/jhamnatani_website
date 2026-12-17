@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
-import { ENQUIRY_INBOX, sendFormEmail } from "@/services/api";
+import { ENQUIRY_INBOX, sendFormEmail, submitMdocEnquiry } from "@/services/api";
 
 interface ReferralFormData {
   referrerName: string;
@@ -42,11 +42,13 @@ const PROJECT_OPTIONS = [
   "ACE Villas",
   "ACE Atmosphere",
   "ACE Aster",
+  "Ace Crossroads Thergaon",
   "Jhamtani Bizcore",
   "Jhamtani Elevate",
   "Jhamtani SpaceBiz",
   "Jhamtani Biz One",
   "Gateway To Europe",
+  "Vision Ace Commercial Phase I",
   "Other / Not Decided Yet",
 ];
 
@@ -370,31 +372,56 @@ export default function ReferenceForm() {
         .filter(Boolean)
         .join(" | ");
 
-      const result = await sendFormEmail({
-        to: ENQUIRY_INBOX,
-        formName: "Customer Referral Form",
-        subject: `Customer Referral: ${formData.customerName.trim()} (Referred by ${formData.referrerName.trim()})`,
-        name: formData.customerName.trim(),
-        phone: formData.customerMobile,
-        email: formData.customerEmail.trim(),
-        project: formData.interestedProject,
-        message: summary,
-        referrerName: formData.referrerName.trim(),
-        referrerMobile: formData.referrerMobile,
-        referredCustomerName: formData.customerName.trim(),
-        referredCustomerMobile: formData.customerMobile,
-        referredCustomerEmail: formData.customerEmail.trim(),
-        preferredCity: formData.preferredCity,
-        preferredPropertyLocation: formData.preferredLocation.trim(),
-        interestedProject: formData.interestedProject,
-        preferredConfiguration: formData.preferredConfig || "Not specified",
-        approximateBudget: formData.approximateBudget || "Not specified",
-        permissionConfirmed: "Yes",
-      });
+      const hasMdocProject =
+        Boolean(formData.interestedProject) &&
+        formData.interestedProject !== "Other / Not Decided Yet";
 
-      if (!result.success) {
+      const [emailResult, mdocResult] = await Promise.all([
+        sendFormEmail({
+          to: ENQUIRY_INBOX,
+          formName: "Customer Referral Form",
+          subject: `Customer Referral: ${formData.customerName.trim()} (Referred by ${formData.referrerName.trim()})`,
+          name: formData.customerName.trim(),
+          phone: formData.customerMobile,
+          email: formData.customerEmail.trim(),
+          project: formData.interestedProject,
+          message: summary,
+          referrerName: formData.referrerName.trim(),
+          referrerMobile: formData.referrerMobile,
+          referredCustomerName: formData.customerName.trim(),
+          referredCustomerMobile: formData.customerMobile,
+          referredCustomerEmail: formData.customerEmail.trim(),
+          preferredCity: formData.preferredCity,
+          preferredPropertyLocation: formData.preferredLocation.trim(),
+          interestedProject: formData.interestedProject,
+          preferredConfiguration: formData.preferredConfig || "Not specified",
+          approximateBudget: formData.approximateBudget || "Not specified",
+          permissionConfirmed: "Yes",
+        }),
+        hasMdocProject
+          ? submitMdocEnquiry({
+              project: formData.interestedProject,
+              name: formData.customerName.trim(),
+              phone: formData.customerMobile,
+              email: formData.customerEmail.trim(),
+              preferences: formData.preferredConfig || undefined,
+              budget: formData.approximateBudget || undefined,
+              preferredLocation: formData.preferredLocation.trim(),
+              city: formData.preferredCity === "Pune" ? "Pune" : undefined,
+              country: "India",
+              source: "Referral Program",
+              sourceDetail: "Referral",
+              sourceDescription: `Referred by ${formData.referrerName.trim()} (${formData.referrerMobile})`,
+              message: summary,
+            })
+          : Promise.resolve<{ success: boolean; error?: string }>({ success: false }),
+      ]);
+
+      if (hasMdocProject ? !emailResult.success && !mdocResult.success : !emailResult.success) {
         setSubmitError(
-          result.error || "Unable to submit referral right now. Please try again."
+          mdocResult.error ||
+            emailResult.error ||
+            "Unable to submit referral right now. Please try again."
         );
         return;
       }
