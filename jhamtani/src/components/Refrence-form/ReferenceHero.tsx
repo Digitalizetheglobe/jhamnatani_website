@@ -20,20 +20,35 @@ export default function ReferenceHero() {
         <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#C5A880]/60 to-transparent" />
       </div>
 
-      {/* Top Bar: Main Website Logo on Left + Programme Label on Right */}
-      <div className="relative z-10 max-w-6xl mx-auto w-full px-6 sm:px-10 pt-6 sm:pt-8 pb-4 flex items-center justify-between gap-4">
-        <Link href="/" className="relative flex items-center shrink-0">
-          <Image
-            src="/assets/logo.webp"
-            alt="Jhamtani Logo"
-            width={145}
-            height={70}
-            priority
-            className="h-11 sm:h-13 w-auto object-contain brightness-0 invert"
-          />
-        </Link>
+      {/* Top Bar: Main Website Logo + J Connect Logo on Left + Programme Label on Right */}
+      <div className="relative z-10 max-w-6xl mx-auto w-full px-6 sm:px-10 pt-6 sm:pt-8 pb-4 flex items-center justify-between gap-3 sm:gap-4">
+        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+          <Link href="/" className="relative flex items-center shrink-0">
+            <Image
+              src="/assets/logo.webp"
+              alt="Jhamtani Logo"
+              width={145}
+              height={70}
+              priority
+              className="h-9 sm:h-13 w-auto object-contain brightness-0 invert"
+            />
+          </Link>
 
-        <span className="font-sans text-[10px] sm:text-xs font-medium tracking-[0.22em] uppercase text-[#C5A880] text-right">
+          <span className="h-6 sm:h-9 w-px bg-white/25 shrink-0" aria-hidden="true" />
+
+          <div className="flex items-center bg-white/95 px-2 py-1 sm:px-3 sm:py-1.5 rounded-sm shadow-sm shrink-0">
+            <Image
+              src="/assets/reference-form/j-connect.webp"
+              alt="J Connect - Connecting The Chosen Ones"
+              width={815}
+              height={192}
+              priority
+              className="h-6 sm:h-8 w-auto object-contain"
+            />
+          </div>
+        </div>
+
+        <span className="font-sans text-[9px] sm:text-xs font-medium tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#C5A880] text-right">
           Customer Referral Programme
         </span>
       </div>

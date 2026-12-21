@@ -34,20 +34,19 @@ const INITIAL_FORM_DATA: ReferralFormData = {
   consent: false,
 };
 
-const CITY_OPTIONS = ["Pune", "Other"];
+const CITY_OPTIONS = ["Pune"];
 
 const PROJECT_OPTIONS = [
-  "ACE Ayodhya",
-  "ACE Abundance",
-  "ACE Villas",
-  "ACE Atmosphere",
-  "ACE Aster",
+  "Ace Ayodhya",
+  "Ace Abundance",
+  "Ace Villas",
+  "Ace Atmosphere",
+  "Ace Aster",
   "Ace Crossroads Thergaon",
   "Jhamtani Bizcore",
   "Jhamtani Elevate",
   "Jhamtani SpaceBiz",
-  "Jhamtani Biz One",
-  "Gateway To Europe",
+  "Jhamtani Bizone",
   "Vision Ace Commercial Phase I",
   "Other / Not Decided Yet",
 ];
@@ -55,7 +54,6 @@ const PROJECT_OPTIONS = [
 const CONFIG_OPTIONS = [
   "1 BHK",
   "2 BHK",
-  "2.5 BHK",
   "3 BHK",
   "3.5 BHK",
   "4 BHK",
@@ -64,6 +62,7 @@ const CONFIG_OPTIONS = [
   "Studio",
   "Office",
   "Shop / Retail",
+  "Showroom",
 ];
 
 const BUDGET_OPTIONS = [
@@ -77,6 +76,9 @@ const BUDGET_OPTIONS = [
   "₹8 Cr – ₹10 Cr",
   "₹10 Cr – ₹12 Cr",
   "₹12 Cr – ₹15 Cr",
+  "₹20 Cr",
+  "₹30 Cr",
+  "Other",
 ];
 
 const FIELD_CLASS =
@@ -407,7 +409,7 @@ export default function ReferenceForm() {
               preferences: formData.preferredConfig || undefined,
               budget: formData.approximateBudget || undefined,
               preferredLocation: formData.preferredLocation.trim(),
-              city: formData.preferredCity === "Pune" ? "Pune" : undefined,
+              city: formData.preferredCity,
               country: "India",
               source: "Referral Program",
               sourceDetail: "Referral",
@@ -453,9 +455,9 @@ export default function ReferenceForm() {
               </span>
 
               <h2 className="mt-5 font-serif text-[38px] sm:text-[46px] lg:text-[50px] leading-[1.06] font-normal text-[#161514]">
-                Customer referral
+                Extend your circle
                 <br />
-                form, together.
+                of trust.
               </h2>
             </div>
           </div>

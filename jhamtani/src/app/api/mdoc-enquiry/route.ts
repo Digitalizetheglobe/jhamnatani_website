@@ -233,6 +233,8 @@ function mapBudget(budgetInput: string): string {
     "₹8 Cr – ₹10 Cr": "8 Cr - 9 Cr",
     "₹10 Cr – ₹12 Cr": "10 Cr",
     "₹12 Cr – ₹15 Cr": "10 Cr",
+    "₹20 Cr": "10 Cr",
+    "₹30 Cr": "10 Cr",
   };
   return map[value] || "";
 }
