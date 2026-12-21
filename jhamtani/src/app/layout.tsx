@@ -134,13 +134,18 @@ fbq('track', 'PageView');`,
         </noscript>
         {/* End Meta Pixel Code */}
 
-                <Script
+        <Script
           src="https://webpilot-api.ankushjain.in/sdk.js"
           data-site-id="wp_fc07f39ba0496848"
           strategy="afterInteractive"
         />
 
-    
+        {/* Ahrefs Web Analytics */}
+        <script
+          src="https://analytics.ahrefs.com/analytics.js"
+          data-key="ZQB4d4S3FVnnDIpb9eIakw"
+          async
+        />
       </head>
       <body
         suppressHydrationWarning
