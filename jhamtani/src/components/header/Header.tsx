@@ -43,6 +43,20 @@ function WaveText({ text, letterDelay = 20 }: WaveTextProps) {
   );
 }
 
+const PROJECT_PATHS = new Set([
+  "/projects",
+  "/ace-ayodhya",
+  "/ace-abundance",
+  "/ace-villas",
+  "/ace-atmosphere",
+  "/ace-aster",
+  "/jhamtani-bizcore",
+  "/jhamtani-elevate",
+  "/jhamtani-spacebiz",
+  "/biz-one",
+  "/jhamtani-bizone",
+]);
+
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -134,8 +148,8 @@ export default function Header() {
     pathname === "/j-tribe" ||
     pathname === "/shakti-edge";
 
-  const isAceAyodhyaPage = pathname === "/ace-ayodhya";
-  const isProjectsPage = pathname === "/projects";
+  const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+  const showCustomerReferral = PROJECT_PATHS.has(normalizedPath);
 
   return (
     <>
@@ -213,7 +227,7 @@ export default function Header() {
               >
                 <WaveText text="Our Associates" />
               </Link>
-              {isProjectsPage && (
+              {showCustomerReferral && (
                 <>
                   <span className="text-white/20">|</span>
                   <Link
@@ -223,20 +237,6 @@ export default function Header() {
                   >
                     CUSTOMER REFERRAL
                   </Link>
-                </>
-              )}
-              {isAceAyodhyaPage && (
-                <>
-                  <span className="text-white/20">|</span>
-                  {/* Temporary Environmental Clearance button */}
-                  <a
-                    href="/assets/EC-Certificate.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-md bg-[#9A7A5A] px-3.5 py-1.5 text-[13px] font-medium text-white transition-colors duration-300 hover:bg-[#826447] whitespace-nowrap"
-                  >
-                    Environmental Clearance
-                  </a>
                 </>
               )}
             </nav>
@@ -379,33 +379,19 @@ export default function Header() {
                         </motion.div>
                       );
                     })}
-                    {isProjectsPage && (
-                <>
-                  <span className="text-white/20">|</span>
-                  <Link
-                    href="/Referral-form"
-                    onClick={() => handleLinkClick("/Referral-form")}
-                    className="rounded-md bg-[#9A7A5A] px-3.5 py-1.5 text-[13px] font-medium text-white transition-colors duration-300 hover:bg-[#826447] whitespace-nowrap"
-                  >
-                    CUSTOMER REFERRAL
-                  </Link>
-                </>
-              )}
-              {isAceAyodhyaPage && (
+                    {showCustomerReferral && (
                       <motion.div
                         initial={{ opacity: 0, x: -30 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.7, delay: 0.15 + navLinks.length * 0.08, ease: [0.16, 1, 0.3, 1] }}
                       >
-                        <a
-                          href="/assets/EC-Certificate.pdf"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => setIsOpen(false)}
+                        <Link
+                          href="/Referral-form"
+                          onClick={() => handleLinkClick("/Referral-form")}
                           className="inline-flex items-center rounded-md bg-[#9A7A5A] px-5 py-2.5 text-base font-medium tracking-wide text-white transition-colors duration-300 hover:bg-[#826447]"
                         >
-                          Environmental Clearance
-                        </a>
+                          CUSTOMER REFERRAL
+                        </Link>
                       </motion.div>
                     )}
                   </nav>

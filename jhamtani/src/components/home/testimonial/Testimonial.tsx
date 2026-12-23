@@ -53,7 +53,7 @@ export default function Testimonial() {
 
         {/* Interactive 3-Card Expanding Video Showcase */}
         <div className="flex flex-col lg:flex-row gap-5 items-stretch min-h-[380px] lg:h-[460px] pt-4">
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             {projectVideos.map((video, index) => {
               const isExpanded = activeHoverIndex === index;
               const thumbnailUrl = `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`;
