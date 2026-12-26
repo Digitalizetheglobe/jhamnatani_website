@@ -46,7 +46,7 @@ export default function FloatingWidgets() {
     phone: "",
     project: "",
     message: "",
-    consent: true,
+    consent: false,
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -153,7 +153,7 @@ export default function FloatingWidgets() {
     } finally {
       setIsSubmitting(false);
       setIsSubmitted(true);
-      setFormData({ name: "", email: "", phone: "", project: "", message: "", consent: true });
+      setFormData({ name: "", email: "", phone: "", project: "", message: "", consent: false });
       setErrors({});
       setTimeout(() => {
         setIsEnquiryOpen(false);
@@ -317,14 +317,14 @@ export default function FloatingWidgets() {
               initial={{ scale: 0.95, y: 15 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 15 }}
-              className="bg-zinc-950 border border-zinc-800 text-white w-full max-w-2xl p-6 sm:p-10 relative shadow-2xl flex flex-col max-h-[90vh] overflow-y-auto"
+              className="bg-zinc-950 border border-zinc-800 text-white w-full max-w-xl p-5 sm:p-7 relative shadow-2xl flex flex-col max-h-[90vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none] [-ms-overflow-style:none]"
             >
               {/* Close Button */}
               <button
                 onClick={() => setIsEnquiryOpen(false)}
-                className="absolute top-4 right-4 sm:top-6 sm:right-6 text-zinc-400 hover:text-white transition-colors duration-200 cursor-pointer"
+                className="absolute top-4 right-4 sm:top-5 sm:right-5 text-zinc-400 hover:text-white transition-colors duration-200 cursor-pointer"
               >
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </button>
 
               {/* Content: Form or Success Card */}
@@ -332,7 +332,7 @@ export default function FloatingWidgets() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="py-12 flex flex-col items-center text-center space-y-4 bg-zinc-900/50 rounded-2xl border border-emerald-500/30 p-8 my-auto"
+                  className="py-10 flex flex-col items-center text-center space-y-4 bg-zinc-900/50 rounded-2xl border border-emerald-500/30 p-7 my-auto"
                 >
                   <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center border border-emerald-500/30">
                     <CheckCircle2 className="w-8 h-8 stroke-[2.5]" />
@@ -358,20 +358,20 @@ export default function FloatingWidgets() {
               ) : (
                 <>
                   {/* Title */}
-                  <div className="space-y-3 text-left mb-8">
-                    <h3 className="font-serif text-[28px] sm:text-[34px] leading-tight text-white">
-                      Begin Your <span className="text-gold block sm:inline">Extraordinary Story</span>
+                  <div className="space-y-2 text-left mb-5">
+                    <h3 className="font-serif text-[24px] sm:text-[28px] leading-tight text-white">
+                      Project <span className="text-gold block sm:inline">Portfolio</span>
                     </h3>
-                    <p className="font-sans text-sm text-zinc-400">
+                    <p className="font-sans text-xs sm:text-sm text-zinc-400">
                       Request a callback, project brochure, or scheduled private site tour.
                     </p>
                   </div>
 
                   {/* Form */}
-                  <form onSubmit={handleEnquirySubmit} noValidate className="space-y-5 text-left">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div className="flex flex-col space-y-1.5">
-                        <label className="font-sans text-xs text-zinc-400 uppercase tracking-widest font-semibold">
+                  <form onSubmit={handleEnquirySubmit} noValidate className="space-y-4 text-left">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="flex flex-col space-y-1">
+                        <label className="font-sans text-[11px] text-zinc-400 uppercase tracking-widest font-semibold">
                           Your Name <span className="text-red-400">*</span>
                         </label>
                         <input
@@ -381,14 +381,14 @@ export default function FloatingWidgets() {
                           placeholder="Full Name"
                           className={`bg-zinc-900/60 border ${
                             errors.name ? "border-red-500 focus:border-red-500" : "border-zinc-800 focus:border-zinc-500"
-                          } px-4 py-3 rounded-lg text-white focus:outline-none transition-colors font-sans text-sm`}
+                          } px-3.5 py-2.5 rounded-lg text-white focus:outline-none transition-colors font-sans text-sm`}
                         />
                         {errors.name && (
                           <span className="text-red-400 text-xs font-sans tracking-wide">{errors.name}</span>
                         )}
                       </div>
-                      <div className="flex flex-col space-y-1.5">
-                        <label className="font-sans text-xs text-zinc-400 uppercase tracking-widest font-semibold">
+                      <div className="flex flex-col space-y-1">
+                        <label className="font-sans text-[11px] text-zinc-400 uppercase tracking-widest font-semibold">
                           Email Address <span className="text-red-400">*</span>
                         </label>
                         <input
@@ -398,7 +398,7 @@ export default function FloatingWidgets() {
                           placeholder="name@example.com"
                           className={`bg-zinc-900/60 border ${
                             errors.email ? "border-red-500 focus:border-red-500" : "border-zinc-800 focus:border-zinc-500"
-                          } px-4 py-3 rounded-lg text-white focus:outline-none transition-colors font-sans text-sm`}
+                          } px-3.5 py-2.5 rounded-lg text-white focus:outline-none transition-colors font-sans text-sm`}
                         />
                         {errors.email && (
                           <span className="text-red-400 text-xs font-sans tracking-wide">{errors.email}</span>
@@ -406,9 +406,9 @@ export default function FloatingWidgets() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div className="flex flex-col space-y-1.5">
-                        <label className="font-sans text-xs text-zinc-400 uppercase tracking-widest font-semibold">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="flex flex-col space-y-1">
+                        <label className="font-sans text-[11px] text-zinc-400 uppercase tracking-widest font-semibold">
                           Phone Number <span className="text-red-400">*</span>
                         </label>
                         <input
@@ -420,36 +420,36 @@ export default function FloatingWidgets() {
                           placeholder="10-digit Mobile Number"
                           className={`bg-zinc-900/60 border ${
                             errors.phone ? "border-red-500 focus:border-red-500" : "border-zinc-800 focus:border-zinc-500"
-                          } px-4 py-3 rounded-lg text-white focus:outline-none transition-colors font-sans text-sm font-mono`}
+                          } px-3.5 py-2.5 rounded-lg text-white focus:outline-none transition-colors font-sans text-sm font-mono`}
                         />
                         {errors.phone && (
                           <span className="text-red-400 text-xs font-sans tracking-wide">{errors.phone}</span>
                         )}
                       </div>
-                      <div className="flex flex-col space-y-1.5">
-                        <label className="font-sans text-xs text-zinc-400 uppercase tracking-widest font-semibold">
+                      <div className="flex flex-col space-y-1">
+                        <label className="font-sans text-[11px] text-zinc-400 uppercase tracking-widest font-semibold">
                           Project of Interest <span className="text-red-400">*</span>
                         </label>
                         <select
                           value={formData.project}
                           onChange={(e) => handleInputChange("project", e.target.value)}
-                          className={`bg-zinc-900/60 border ${
+                          style={{ colorScheme: "dark" }}
+                          className={`bg-zinc-900 border ${
                             errors.project ? "border-red-500 focus:border-red-500" : "border-zinc-800 focus:border-zinc-500"
-                          } px-4 py-3 rounded-lg text-white/80 focus:outline-none transition-colors font-sans text-sm cursor-pointer`}
+                          } px-3.5 py-2.5 rounded-lg text-white focus:outline-none transition-colors font-sans text-sm cursor-pointer`}
                         >
-                          <option value="" className="text-zinc-500">Select a Project</option>
-                          <option value="Ace Ayodhya" className="text-white">Ace Ayodhya (Thergaon)</option>
-                          <option value="ACE Atmosphere" className="text-white">ACE Atmosphere (Ravet)</option>
-                          <option value="Ace Abundance" className="text-white">Ace Abundance (Mundhwa)</option>
-                          <option value="ACE Crossroads Thergaon" className="text-white">Ace Crossroads (Thergaon)</option>
-                          <option value="ACE Villas" className="text-white">ACE Villas (Koregaon Park NX)</option>
-                          <option value="Jhamtani Bizcore" className="text-white">Jhamtani Bizcore (Koregaon Park NX)</option>
-                          <option value="Jhamtani BizOne" className="text-white">Jhamtani BizOne</option>
-                          <option value="ACE Aster" className="text-white">ACE Aster (Ravet)</option>
-                          <option value="Jhamtani Elevate" className="text-white">Jhamtani Elevate (Mundhwa)</option>
-                          <option value="Jhamtani SpaceBiz" className="text-white">Jhamtani SpaceBiz (Baner)</option>
-                          <option value="Gateway To Europe" className="text-white">Gateway To Europe</option>
-                          <option value="Vision Ace Commercial Phase I" className="text-white">Vision Ace Commercial Phase I</option>
+                          <option value="" className="bg-zinc-900 text-zinc-400">Select a Project</option>
+                          <option value="Ace Ayodhya" className="bg-zinc-900 text-white">Ace Ayodhya (Thergaon)</option>
+                          <option value="ACE Atmosphere" className="bg-zinc-900 text-white">ACE Atmosphere (Ravet)</option>
+                          <option value="Ace Abundance" className="bg-zinc-900 text-white">Ace Abundance (Mundhwa)</option>
+                          <option value="ACE Crossroads Thergaon" className="bg-zinc-900 text-white">Ace Crossroads (Thergaon)</option>
+                          <option value="ACE Villas" className="bg-zinc-900 text-white">ACE Villas (Koregaon Park NX)</option>
+                          <option value="Jhamtani Bizcore" className="bg-zinc-900 text-white">Jhamtani Bizcore (Koregaon Park NX)</option>
+                          <option value="Jhamtani BizOne" className="bg-zinc-900 text-white">Jhamtani BizOne</option>
+                          <option value="ACE Aster" className="bg-zinc-900 text-white">ACE Aster (Ravet)</option>
+                          <option value="Jhamtani Elevate" className="bg-zinc-900 text-white">Jhamtani Elevate (Mundhwa)</option>
+                          <option value="Jhamtani SpaceBiz" className="bg-zinc-900 text-white">Jhamtani SpaceBiz (Baner)</option>
+                          <option value="Vision Ace Commercial Phase I" className="bg-zinc-900 text-white">Vision Ace Commercial Phase I</option>
                         </select>
                         {errors.project && (
                           <span className="text-red-400 text-xs font-sans tracking-wide">{errors.project}</span>
@@ -457,20 +457,20 @@ export default function FloatingWidgets() {
                       </div>
                     </div>
 
-                    <div className="flex flex-col space-y-1.5">
-                      <label className="font-sans text-xs text-zinc-500 uppercase tracking-widest font-semibold">Message</label>
+                    <div className="flex flex-col space-y-1">
+                      <label className="font-sans text-[11px] text-zinc-500 uppercase tracking-widest font-semibold">Message</label>
                       <textarea
-                        rows={3}
+                        rows={2}
                         value={formData.message}
                         onChange={(e) => handleInputChange("message", e.target.value)}
                         placeholder="Additional details or queries..."
-                        className="bg-zinc-900/60 border border-zinc-800 px-4 py-3 rounded-lg text-white focus:outline-none focus:border-zinc-600 transition-colors font-sans text-sm resize-none"
+                        className="bg-zinc-900/60 border border-zinc-800 px-3.5 py-2.5 rounded-lg text-white focus:outline-none focus:border-zinc-600 transition-colors font-sans text-sm resize-none"
                       />
                     </div>
 
                     {/* Unified Consent Checkbox */}
                     <div>
-                      <div className="flex items-start gap-2.5 pt-1">
+                      <div className="flex items-start gap-2.5 pt-0.5">
                         <input
                           type="checkbox"
                           id="floating-enquiry-consent"
@@ -493,7 +493,7 @@ export default function FloatingWidgets() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="flex items-center justify-center space-x-3 bg-white hover:bg-zinc-200 text-zinc-950 font-sans text-base font-semibold w-full py-4 rounded-lg transition-all duration-300 cursor-pointer mt-4 disabled:opacity-50"
+                      className="flex items-center justify-center space-x-3 bg-white hover:bg-zinc-200 text-zinc-950 font-sans text-sm font-semibold w-full py-3.5 rounded-lg transition-all duration-300 cursor-pointer mt-2 disabled:opacity-50"
                     >
                       {isSubmitting ? (
                         <>

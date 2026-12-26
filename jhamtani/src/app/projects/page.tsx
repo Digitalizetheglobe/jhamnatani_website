@@ -5,7 +5,7 @@ import Footer from "@/components/footer/Footer";
 export const metadata = {
   title: "Jhamtani Projects in Pune | Flats, Villas & Offices",
   description:
-    "Explore 8 ongoing Jhamtani projects in Thergaon, Ravet, Mundhwa, Baner and Koregaon Park NX: 2–4.5 BHK homes, villas, studios and Grade A offices.",
+    "Explore 9 ongoing Jhamtani projects in Thergaon, Ravet, Mundhwa, Baner and Koregaon Park NX: 2–4.5 BHK homes, villas, studios and Grade A offices.",
   keywords: [
     "Jhamtani projects in Pune",
     "Jhamtani Group projects",

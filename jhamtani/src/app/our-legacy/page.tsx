@@ -13,7 +13,7 @@ import Footer from "@/components/footer/Footer";
 export const metadata = {
   title: "Our Story | Jhamtani Group, 40+ Years of Legacy in Pune",
   description:
-    "Read the Jhamtani story: 40+ years of legacy, 16+ years in real estate, 32 projects and 13K+ happy families across Pune. See our awards and achievements.",
+    "Read the Jhamtani story: 40+ years of legacy, 17+ years in real estate, 32 projects and 13K+ happy families across Pune. See our awards and achievements.",
   keywords: [
     "Jhamtani Group",
     "Jhamtani Group Pune",
