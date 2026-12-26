@@ -12,14 +12,14 @@ interface LocationItem {
 }
 
 const places: LocationItem[] = [
-  { id: "metro", name: "Metro Station", time: "Within 2 mins", x: 42, y: 56 },
-  { id: "aundh", name: "Aundh", time: "Within 5 mins", x: 60, y: 38 },
-  { id: "pashan", name: "Pashan", time: "Within 10 mins", x: 48, y: 72 },
-  { id: "university", name: "Pune University", time: "Within 10 mins", x: 68, y: 60 },
-  { id: "balewadi", name: "Balewadi", time: "Within 15 mins", x: 26, y: 20 },
-  { id: "hinjewadi", name: "Hinjewadi", time: "Within 15 mins", x: 12, y: 38 },
-  { id: "railway", name: "Pune Railway Station", time: "Within 25 mins", x: 82, y: 28 },
-  { id: "airport", name: "Pune International Airport", time: "Within 40 mins", x: 84.5, y: 70 },
+  { id: "metro", name: "Metro Station", time: "Within 2 mins", x: 42, y: 61 },
+  { id: "aundh", name: "Aundh", time: "Within 5 mins", x: 59, y: 39 },
+  { id: "pashan", name: "Pashan", time: "Within 10 mins", x: 50, y: 80 },
+  { id: "university", name: "Pune University", time: "Within 10 mins", x: 65, y: 62 },
+  { id: "balewadi", name: "Balewadi", time: "Within 15 mins", x: 26, y: 22 },
+  { id: "hinjewadi", name: "Hinjewadi", time: "Within 15 mins", x: 13, y: 42 },
+  { id: "railway", name: "Pune Railway Station", time: "Within 25 mins", x: 79, y: 30 },
+  { id: "airport", name: "Pune International Airport", time: "Within 40 mins", x: 79, y: 76 },
 ];
 
 export default function ConnectivityMap() {
@@ -173,7 +173,7 @@ export default function ConnectivityMap() {
         {/* Center Project Landmark (Jhamtani Spacebiz) */}
         <motion.div
           className="cmap-center-marker"
-          style={{ left: "40%", top: "42%" }}
+          style={{ left: "40%", top: "39%" }}
           initial={{ opacity: 0, scale: 0.3, y: -20 }}
           animate={isInView ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.3, y: -20 }}
           transition={{ type: "spring", stiffness: 280, damping: 18, delay: 0.2 }}

@@ -3118,19 +3118,19 @@ textarea:focus {
   }
 
   .cmap-center-marker {
-    left: 44% !important;
-    top: 44% !important;
+    left: 38% !important;
+    top: 42% !important;
   }
 
-  /* Safe bounded coordinates on mobile view (strictly between 18% and 74%) */
-  .cmap-pin-hinjewadi { left: 18% !important; top: 38% !important; }
-  .cmap-pin-balewadi { left: 24% !important; top: 18% !important; }
-  .cmap-pin-metro { left: 42% !important; top: 58% !important; }
-  .cmap-pin-pashan { left: 48% !important; top: 76% !important; }
-  .cmap-pin-aundh { left: 62% !important; top: 28% !important; }
-  .cmap-pin-railway { left: 74% !important; top: 20% !important; }
-  .cmap-pin-university { left: 68% !important; top: 56% !important; }
-  .cmap-pin-airport { left: 74% !important; top: 72% !important; }
+  /* Safe bounded coordinates on mobile view */
+  .cmap-pin-hinjewadi { left: 17% !important; top: 35% !important; }
+  .cmap-pin-balewadi { left: 26% !important; top: 17% !important; }
+  .cmap-pin-metro { left: 40% !important; top: 62% !important; }
+  .cmap-pin-pashan { left: 48% !important; top: 82% !important; }
+  .cmap-pin-aundh { left: 66% !important; top: 35% !important; }
+  .cmap-pin-railway { left: 74% !important; top: 17% !important; }
+  .cmap-pin-university { left: 70% !important; top: 56% !important; }
+  .cmap-pin-airport { left: 76% !important; top: 79% !important; }
 
   .cmap-name-desktop {
     display: none;
